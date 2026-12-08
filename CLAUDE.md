@@ -98,9 +98,17 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
 ## Sayfalar
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
-- Ürün: `magaza/index.html`, `salon-takimi/diva-5-parca.html`, `alez.html`,
-  `ayakkabi-hurcu.html`, `madam-gamze.html`
-- Blog: `blog/` — 8 rehber yazısı + `blog/index.html`
+- Ürün: `alez/index.html`, `alez/fitted-alez.html`, `masa-ortusu/index.html`,
+  `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`
+- **`magaza/index.html` bir ürün/mağaza sayfası DEĞİL** — `noindex` işaretli,
+  `telahome.store/#products` adresine giden 14 satırlık yönlendirme stub'ı. Mağaza
+  listesi anasayfadaki `#products` bölümüdür; yeni ürün kartı oraya eklenir.
+- `alez.html` kökte ayrı bir açılış sayfası ama canonical'ı `/alez/` — asıl alez ürün
+  sayfası `alez/index.html`, içerik değişikliğini orada yap.
+- `madam-gamze.html` ürün sayfası değil, `noindex` işaretli "Sipariş Özeti" sayfası.
+- `test-odeme.html` repoda duruyor ama yayında değil (`_config.yml` + `.assetsignore`).
+- Blog: `blog/` — 9 rehber yazısı + `blog/index.html`. Ayrıca `alez/blog.html` ve
+  `alez/blog/` altında 18 alez yazısı var.
 - Yasal: `mesafeli-satis-sozlesmesi.html`, `on-bilgilendirme.html`, `iade-teslimat.html`,
   `gizlilik-politikasi.html`, `kvkk.html`, `cerez-politikasi.html`
 
