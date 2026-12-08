@@ -1,6 +1,10 @@
 # GitHub Pages (Jekyll) yayin ayarlari
 # Bu dosyalar siteye kopyalanmaz - .assetsignore yalnizca Cloudflare Workers icin gecerli
 exclude:
+  # 1 TL'lik gercek odeme testi sayfasi. noindex vardi ama adresi bilen
+  # acip gercek kart odemesi baslatabiliyordu - yayindan cikarildi.
+  # Test gerekirse yerelde ac, bu satiri silme.
+  - test-odeme.html
   - CLAUDE.md
   - README.md
   - pagespeed-snapshot.md

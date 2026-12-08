@@ -1,4 +1,7 @@
 # Yayina cikmamasi gereken gelistirme dosyalari
+# test-odeme.html: 1 TL'lik gercek odeme testi, herkese acik kalmamali.
+# _config.yml'de de ayni satir var - ikisini birlikte guncelle.
+test-odeme.html
 CLAUDE.md
 README.md
 pagespeed-snapshot.md
