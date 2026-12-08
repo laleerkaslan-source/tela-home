@@ -8,15 +8,21 @@
    ödeyebilir; sonra iade, komisyon kaybı ve özür gerekir. Bu liste o deliği
    kapatıyor.
 
-   STOK GELİNCE yapılacaklar (hepsi birlikte, yarısı yapılırsa sayfa yalan söyler):
-     1. id'yi aşağıdaki listeden sil
-     2. Ürün sayfasındaki "Gelince Haber Ver" bölümünü eski butonlara döndür
-     3. JSON-LD'deki "availability" değerini InStock yap
-     4. "Stokta yok" rozetini "Stokta var" haline getir
+   Liste şu an BOŞ (8 Aralık 2026: ayakkabi-hurcu stoğa girdi). Mekanizma yerinde
+   duruyor — bir ürün tükendiğinde dört yeri BİRLİKTE güncelle, yarısı yapılırsa
+   sayfa yalan söyler:
+     1. id'yi aşağıdaki listeye ekle
+     2. Ürün sayfasındaki satın alma butonlarını "Gelince Haber Ver"e çevir
+        (WhatsApp'a giden link) ve adet seçiciyi gizle
+     3. JSON-LD'deki "availability" değerini OutOfStock yap
+     4. "Stokta var" rozetini "Şu an stokta yok" haline getir
+
+   Stok geri gelince aynı dördünü ters yönde uygula. Örnek olarak bakılacak
+   commit: bdd3fa1 (stok dışına alma) ve onu geri alan commit.
 
    Bkz. CLAUDE.md > Dikkat edilecekler.
 */
-window.STOKTA_OLMAYAN = ['ayakkabi-hurcu'];
+window.STOKTA_OLMAYAN = [];
 
 window.stoktaYokMu = function (id) {
   return (window.STOKTA_OLMAYAN || []).indexOf(id) > -1;

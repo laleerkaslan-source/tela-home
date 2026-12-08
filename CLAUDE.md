@@ -136,11 +136,13 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
   duruyor ve müşteri doğrudan `/odeme.html`'e gidip stokta olmayan ürünün parasını
   ödeyebiliyor — sonra iade, komisyon kaybı ve özür gerekiyor. `odeme.html` bu listeye
   bakıp ürünü sepetten çıkarıyor ve müşteriye açıklama + WhatsApp numarası gösteriyor.
-  Şu an listede: `ayakkabi-hurcu` (19 Kasım 2026).
-  **Stok gelince dört yeri birlikte güncelle** — yarısı yapılırsa sayfa yalan söyler:
-  (1) `stok.js`'teki id, (2) ürün sayfasındaki "Gelince Haber Ver" bloğu eski
-  butonlara, (3) JSON-LD `availability` → `InStock`, (4) "Stokta yok" rozeti.
-  Dördünün de yanında geri alma talimatı yorum olarak duruyor.
+  **Liste şu an boş** — `ayakkabi-hurcu` 8 Aralık 2026'da stoğa girdi, sayfa tekrar
+  satışta. Mekanizma yerinde duruyor; bir ürün tükendiğinde **dört yeri birlikte
+  güncelle**, yarısı yapılırsa sayfa yalan söyler: (1) `stok.js`'teki listeye id,
+  (2) satın alma butonları yerine "Gelince Haber Ver" + adet seçici gizli,
+  (3) JSON-LD `availability` → `OutOfStock`, (4) "Stokta var" rozeti "Şu an stokta
+  yok" olur. Stok dönünce aynı dördü ters yönde. Örnek: `bdd3fa1` (stok dışına alma)
+  ve onu geri alan commit; talimat `stok.js` başındaki yorumda da duruyor.
 
 - **Yasal sayfalar mevzuata göre düzenlendi** (Mesafeli Satış, Ön Bilgilendirme, Çerez,
   Gizlilik). Bu sayfaların metnini keyfi olarak sadeleştirme.
