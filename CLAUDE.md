@@ -74,6 +74,19 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
   Purchase basmak reklam raporuna olmayan ciro yazar. GA4 tarafında aynı an için
   `kapida_odeme_siparis` özel etkinliği var. Gerçek kapıda ödeme cirosu bu iki
   sayıdan değil, teyit edilen siparişlerden sayılmalı.
+- **Google Ads dönüşümü `odeme-sonuc.html`'de, `<head>`'de değil.** Etiket
+  `AW-17999309594`, dönüşüm `AW-17999309594/e1qJCI26l8kdEJrW3oZD`. GA4 `purchase`'ın
+  yanında, `data.status === 'SUCCESS'` dalında basılıyor. Google'ın panelden verdiği
+  kurulum metni `<head>` diyor — oraya konamaz: bu sayfaya **başarısız ödeme de
+  dönüyor**, `<head>` çalıştığında sonuç henüz bilinmiyor ve her başarısız deneme
+  satış sayılırdı. Ayrıca gerçek tutar ile ödeme ID'si `/check-payment` yanıtıyla
+  geliyor; `<head>`'de `value` sabit 1 TL, `transaction_id` boş kalırdı.
+  `transaction_id` olarak `data.paymentId` gidiyor — sayfa yenilenince aynı sipariş
+  iki kez sayılmıyor.
+- **Kapıda ödemede Google Ads dönüşümü basılmıyor**, Meta'da `Purchase` basılmadığı
+  gibi: WhatsApp'a yönlenmek sipariş demek değil. Ads tarafında "lead" için ayrı bir
+  dönüşüm etiketi tanımlı değil; gerekirse panelden yeni dönüşüm açılıp
+  `kapida_odeme_siparis` anına bağlanmalı.
 - **`#iyzipay-checkout-form` div'i `odeme.html`'den silinmemeli.** iyzico'nun
   `bundle.js`'i kart formunu çizmek için sayfada bu id'yi arar; bulamazsa `<body>`
   sonuna sınıfsız bir div üretir ve form 0 piksel yükseklikte görünmez kalır —
