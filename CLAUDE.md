@@ -110,16 +110,16 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
 
 ## Ölçümleme
 
-**İki ayrı etiket takımı var.** Alez sayfaları alt alan adı döneminden kalma kendi
-GA4 ve Google Ads hesabını taşıyor; 8 Aralık 2026'da ana hesabın etiketleri bunların
-*yanına* eklendi, eskiler silinmedi.
+**Ads tek hesap, GA4 çift.** Tüm sayfalar ana GA4 ve ana Google Ads etiketini taşıyor
+(8 Aralık 2026'da site geneline yayıldı). Alez sayfalarında ayrıca alt alan adı
+döneminden kalma eski bir GA4 mülkü duruyor; eski Ads hesabı 10 Aralık 2026'da
+kaldırıldı. Yani alez trafiği iki GA4 mülküne birden düşüyor, Ads tarafında tek hesap var.
 
 | Kimlik | Nerede | Not |
 |---|---|---|
 | `G-2JCWKJ63ZS` | 57 sayfa (hepsi) | Ana GA4 |
 | `AW-17999309594` | 57 sayfa (hepsi) | Ana Google Ads, dönüşüm burada |
-| `G-K295N30TQV` | 21 alez sayfası | Eski GA4, alt alan adı kalıntısı |
-| `AW-18037926782` | 21 alez sayfası | Eski Google Ads, alt alan adı kalıntısı |
+| `G-K295N30TQV` | 21 alez sayfası | Eski GA4, alt alan adı kalıntısı — bilerek duruyor |
 
 Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 `magaza/index.html` (yönlendirme stub'ı — saysaydı anasayfa mükerrer sayılırdı),
@@ -136,12 +136,18 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 - **Alez sayfalarındaki `send_to` taşımayan GA4 etkinlikleri artık iki GA4
   mülküne birden gidiyor** (`whatsapp_click`, `begin_checkout`, `add_to_cart`).
   Tek alan adı olduğu için bu istenen durum; ana mülkte alez hunisi de görünüyor.
+- **Eski Google Ads hesabı `AW-18037926782` kaldırıldı** (10 Aralık 2026). Kampanya
+  ana hesapta (`AW-17999309594`); tıklama kimliği ile dönüşümün aynı hesapta olması
+  gerektiği için eskisi 21 alez sayfasından silindi. **Eski GA4 `G-K295N30TQV` bilerek
+  bırakıldı** — Ads'ten bağımsız, geçmiş verisi orada, zarar vermiyor.
 - **`alez/index.html`'in kendi sipariş formu var** — site sepetinden ayrı, Google
-  Apps Script'e (Sheets) POST ediyor ve gönderildiği anda `conversion_event_purchase_1`
-  dönüşümünü basıyor. Bu etkinlik **eski hesaba sabitlendi** (`send_to`); sabitlenmeseydi
-  ana hesaba da gidip aynı sipariş iki Ads hesabında sayılacaktı. Not: bu dönüşüm
-  form gönderiminde basılıyor, yani henüz teyit edilmemiş siparişi satış sayıyor —
-  kapıda ödemede `Purchase` basmama kuralıyla çelişiyor, gözden geçirilmeli.
+  Apps Script'e (Sheets) POST ediyor. Eskiden form gönderildiği anda eski hesaba
+  `conversion_event_purchase_1` + `purchase` basıyordu; hesapla birlikte bu iki
+  etkinlik de kaldırıldı. **Ana hesaba taşınmadı**: dönüşüm form gönderiminde
+  basılıyordu, yani sipariş henüz teyit edilmemişken — reklam raporuna olmayan ciro
+  yazardı, kapıda ödemede `Purchase` yerine `Lead` basılmasıyla aynı gerekçe. Bu
+  kanalın gerçek cirosu Sheets'teki teyit edilen siparişlerden sayılmalı. Ölçülmesi
+  istenirse panelden ayrı bir "lead" dönüşümü açılmalı.
 
 ## Sayfalar
 
