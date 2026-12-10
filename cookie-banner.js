@@ -169,23 +169,14 @@
     });
   };
 
-  // Google Consent Mode varsayılan: reddet (kullanıcı tercih verene kadar)
-  if (typeof gtag === 'function' && !stored) {
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'wait_for_update': 500
-    });
-  } else if (stored && typeof gtag === 'function') {
-    gtag('consent', 'default', {
-      'analytics_storage': stored.analytics ? 'granted' : 'denied',
-      'ad_storage': stored.marketing ? 'granted' : 'denied',
-      'ad_user_data': stored.marketing ? 'granted' : 'denied',
-      'ad_personalization': stored.marketing ? 'granted' : 'denied'
-    });
-  }
+  // Consent Mode VARSAYILANI burada kurulmuyor - her sayfanin <head>'indeki
+  // gtag blogunda, config satirlarindan ONCE kuruluyor (8 Aralik 2026).
+  // Nedeni: bu dosya </body> oncesinde 'defer' ile yukleniyor, yani buradaki
+  // 'consent default' <head>'deki config'ten SONRA calisiyordu ve ilk istekler
+  // izin durumu belli olmadan gidiyordu - banner'in bir etkisi kalmiyordu.
+  // Burasi yalnizca kullanici tercihi degistirdiginde 'consent update' basar
+  // (bkz. yukarida telaCookieSave). Head'deki blok ayni localStorage anahtarini
+  // ('tela_cookie_consent_v1') okur; anahtari degistirirsen IKISINI birden guncelle.
 
   // DOM hazır olunca banner'ı göster (tercih henüz kayıtlı değilse)
   function ready(fn) {

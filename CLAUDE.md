@@ -108,6 +108,41 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
 - Ödeme formu `novalidate` kullanıyor, doğrulama JS tarafında yapılıyor — tarayıcının
   yerleşik doğrulamasını geri açma, akış bozuluyor.
 
+## Ölçümleme
+
+**İki ayrı etiket takımı var.** Alez sayfaları alt alan adı döneminden kalma kendi
+GA4 ve Google Ads hesabını taşıyor; 8 Aralık 2026'da ana hesabın etiketleri bunların
+*yanına* eklendi, eskiler silinmedi.
+
+| Kimlik | Nerede | Not |
+|---|---|---|
+| `G-2JCWKJ63ZS` | 57 sayfa (hepsi) | Ana GA4 |
+| `AW-17999309594` | 57 sayfa (hepsi) | Ana Google Ads, dönüşüm burada |
+| `G-K295N30TQV` | 21 alez sayfası | Eski GA4, alt alan adı kalıntısı |
+| `AW-18037926782` | 21 alez sayfası | Eski Google Ads, alt alan adı kalıntısı |
+
+Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
+`magaza/index.html` (yönlendirme stub'ı — saysaydı anasayfa mükerrer sayılırdı),
+`test-odeme.html` (yayında değil).
+
+- **`consent default` her zaman `config`'ten ÖNCE gelmeli.** Her sayfanın `<head>`
+  bloğunda, `gtag('js',...)` satırından hemen önce duruyor ve `localStorage`'daki
+  `tela_cookie_consent_v1` tercihini okuyor. Eskiden bu çağrı `cookie-banner.js`
+  içindeydi; o dosya `</body>` öncesinde `defer` ile yüklendiği için `<head>`'deki
+  `config`'ten SONRA çalışıyordu — ilk istekler izin durumu belli olmadan gidiyordu,
+  yani banner'ın fiilen etkisi yoktu (8 Aralık 2026'da düzeltildi).
+  `cookie-banner.js` artık yalnızca `consent update` basıyor. **Anahtar adını
+  değiştirirsen `<head>` bloğunu ve `cookie-banner.js`'i birlikte güncelle.**
+- **Alez sayfalarındaki `send_to` taşımayan GA4 etkinlikleri artık iki GA4
+  mülküne birden gidiyor** (`whatsapp_click`, `begin_checkout`, `add_to_cart`).
+  Tek alan adı olduğu için bu istenen durum; ana mülkte alez hunisi de görünüyor.
+- **`alez/index.html`'in kendi sipariş formu var** — site sepetinden ayrı, Google
+  Apps Script'e (Sheets) POST ediyor ve gönderildiği anda `conversion_event_purchase_1`
+  dönüşümünü basıyor. Bu etkinlik **eski hesaba sabitlendi** (`send_to`); sabitlenmeseydi
+  ana hesaba da gidip aynı sipariş iki Ads hesabında sayılacaktı. Not: bu dönüşüm
+  form gönderiminde basılıyor, yani henüz teyit edilmemiş siparişi satış sayıyor —
+  kapıda ödemede `Purchase` basmama kuralıyla çelişiyor, gözden geçirilmeli.
+
 ## Sayfalar
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
