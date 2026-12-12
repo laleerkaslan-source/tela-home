@@ -153,7 +153,11 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
 - Ürün: `alez/index.html`, `alez/fitted-alez.html`, `masa-ortusu/index.html`,
-  `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`
+  `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`, `hali/index.html`,
+  `hali/urun/hereke-hali.html`
+- **Halı iki katmanlı**: `hali/index.html` kategori sayfası, ürünler `hali/urun/`
+  altında (masa örtüsü deseniyle aynı). Yeni halı eklerken hem `hali/urun/` altına
+  sayfa aç hem kategori sayfasındaki karta ekle.
 - **`magaza/index.html` bir ürün/mağaza sayfası DEĞİL** — `noindex` işaretli,
   `telahome.store/#products` adresine giden 14 satırlık yönlendirme stub'ı. Mağaza
   listesi anasayfadaki `#products` bölümüdür; yeni ürün kartı oraya eklenir.
@@ -206,6 +210,16 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   yok" olur. Stok dönünce aynı dördü ters yönde. Örnek: `bdd3fa1` (stok dışına alma)
   ve onu geri alan commit; talimat `stok.js` başındaki yorumda da duruyor.
 
+- **Ürün sayfasında renk seçici varsa `.size-btn` sorgusu daraltılmalı.** Hereke
+  halıda renk ve ebat butonları aynı `.size-btn` sınıfını paylaşıyor (aynı görünüm
+  için). Seçimi temizlerken düz `.size-btn` sorgulanırsa ebat seçmek renk seçimini de
+  siler ve müşteri hangi rengi seçtiğini göremez. Bu yüzden sorgular data niteliğiyle
+  ayrıştırılmış: `[data-size]` ebat, `[data-color]` renk. Aynı desende yeni bir seçici
+  eklersen (desen, dolgu vb.) aynı kuralı izle.
+- **Renk/ebat seçimi sepet id'sine girmeli.** Halıda sepet satırı
+  `hereke-hali-<renk>-<ebat>` biçiminde. İkisi de id'ye girmezse farklı seçimler
+  `localStorage`'da birbirinin üzerine yazılır; müşteri iki ayrı renk sipariş
+  ettiğini sanır, sepette tek satır görünür ve hangi rengi istediği kaybolur.
 - **Yasal sayfalar mevzuata göre düzenlendi** (Mesafeli Satış, Ön Bilgilendirme, Çerez,
   Gizlilik). Bu sayfaların metnini keyfi olarak sadeleştirme.
 - **Görseller LCP için optimize edildi** (~1,2 MB tasarruf sağlandı). Yeni görsel
