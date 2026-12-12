@@ -28,7 +28,10 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tela Home">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://telahome.store/images/hali/hereke-hali-1.svg">
+  <!-- og:image olarak magaza fotografi: yer tutucu SVG cogu sosyal platformda
+       cizilmiyor. Urun fotograflari gelince urun gorseliyle degistir. -->
+  <meta property="og:image" content="https://telahome.store/images/magaza/hali-kilim-post-reyonu.webp">
+  <meta property="og:image:alt" content="Tela Home magazasinin hali, kilim ve post reyonu">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -73,6 +76,12 @@
     .desc-section ul { margin: 0 0 20px 24px; line-height: 1.8; color: var(--charcoal); font-size: 0.98rem; }
     .desc-section li { margin-bottom: 6px; }
     .desc-section a { color: var(--brown); }
+    /* Magaza atmosfer gorseli. BU BIR URUN CEKIMI DEGIL - magazadan genel
+       bir kare. Altindaki aciklama bunu acikca soyluyor, ziyaretci bu halinin
+       satilan Hereke hali oldugunu sanmasin. */
+    .store-shot { margin: 28px 0 8px; }
+    .store-shot img { width: 100%; max-width: 760px; height: auto; border-radius: var(--radius); display: block; }
+    .store-shot figcaption { font-size: 0.82rem; color: var(--gray); margin-top: 10px; max-width: 760px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -110,6 +119,14 @@
       <h1>Halı Modelleri</h1>
       <p>Yatak yanından geniş salona kadar her alan için halı. Tüm ölçülerde
         <strong>kargo fiyata dahil</strong>, 14 gün içinde iade hakkı.</p>
+
+      <figure class="store-shot">
+        <img src="/images/magaza/hali-kilim-post-reyonu.webp"
+             alt="Tela Home mağazasının halı, kilim ve post reyonu - Etimesgut, Ankara"
+             width="500" height="357" loading="lazy" decoding="async">
+        <figcaption>Etimesgut'taki mağazamızın halı, kilim ve post reyonu. Ürünleri
+          yerinde görmek isterseniz bekleriz &mdash; adres sayfanın altında.</figcaption>
+      </figure>
     </div>
 
     <!-- ÜRÜN IZGARASI. Yeni model eklerken: hali/urun/ altına sayfayı aç,
