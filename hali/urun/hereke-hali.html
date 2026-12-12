@@ -117,7 +117,12 @@
     .thumb { background: var(--beige); border-radius: 10px; overflow: hidden; aspect-ratio: 1/1; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
     .thumb.active { border-color: var(--brown); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .color-dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); display: block; margin-bottom: 2px; }
+    /* Renk noktasi duz renk DEGIL, halinin kendi dokusundan alinmis kare.
+       Olculen zemin tonlari (#D9CFC3 / #7F8883) duz daire olarak ikisi de
+       grimsi goruntiyor ve musteri renkleri ayirt edemiyordu; yesili daha
+       canli yapmak ise urunu yanlis tanitmak olurdu. */
+    .color-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2);
+      display: block; margin: 0 auto 4px; background-size: cover; background-position: center; }
     .product-info h1 { font-family: 'Montserrat', sans-serif; font-size: 1.9rem; color: var(--brown-dark); margin-bottom: 12px; line-height: 1.25; }
     .price-box { background: var(--beige); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px; }
     .price-label { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; margin-bottom: 4px; }
@@ -221,11 +226,11 @@
         <h3 class="size-group-title">Renk</h3>
         <div class="size-options size-options-2">
           <button class="size-btn active" data-color="krem" onclick="selectColor(this)">
-            <span class="color-dot" style="background:#D9CFC3;"></span>
+            <span class="color-dot" style="background-image:url(/images/hali/hereke-hali-krem-renk.jpg);"></span>
             <span class="size-label">Krem</span>
           </button>
           <button class="size-btn" data-color="yesil" onclick="selectColor(this)">
-            <span class="color-dot" style="background:#9AA19A;"></span>
+            <span class="color-dot" style="background-image:url(/images/hali/hereke-hali-yesil-renk.jpg);"></span>
             <span class="size-label">Yeşil</span>
           </button>
         </div>
