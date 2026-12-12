@@ -1340,6 +1340,23 @@ img {
   color: white;
 }
 
+/* Ebat gruplari (hali gibi cok ebatli urunlerde kullaniliyor).
+   .size-options varsayilani 4 sutun; grupta 2 veya 3 ebat varsa butonlar
+   gereksiz genisliyor, bu iki sinif sutun sayisini gruba uyduruyor.
+   Mobilde asagidaki medya sorgusu hepsini 2 sutuna indiriyor. */
+.size-options-2 { grid-template-columns: repeat(2, 1fr); }
+.size-options-3 { grid-template-columns: repeat(3, 1fr); }
+
+.size-group-title {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brown-light);
+  margin-bottom: 8px;
+}
+
 .pd-actions {
   display: flex;
   gap: 12px;
@@ -1920,7 +1937,9 @@ img {
     font-size: 1.5rem;
   }
 
-  .size-options {
+  .size-options,
+  .size-options-2,
+  .size-options-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
