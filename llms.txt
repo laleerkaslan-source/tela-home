@@ -1,7 +1,7 @@
 # Tela Home
 
 > Ankara Etimesgut'ta üreticiden aracısız ev tekstili satan mağaza ve online satış sitesi.
-> Alez, masa örtüsü, salon takımı ve ev tekstili ürünleri.
+> Alez, masa örtüsü, salon takımı, halı ve ev tekstili ürünleri.
 
 Tela Home, Ankara Etimesgut'taki Gerçek İstanbul Sosyete Pazarı'nda fiziksel mağazası
 bulunan bir ev tekstili markasıdır. Ürünler üreticiden aracısız temin edilir; hem
@@ -14,12 +14,16 @@ mağazadan hem telahome.store üzerinden satılır. Türkiye geneline kargo yap�
 - **E-posta**: info@telahome.store
 - **Çalışma saatleri**: Salı–Cuma 09:30–19:00, Cumartesi 09:30–20:00, Pazar 10:00–20:00 (Pazartesi kapalı)
 - **Kargo**: Tüm siparişlerde ücretsiz, Türkiye geneli
-- **İade**: 14 gün koşulsuz iade
-- **Ödeme**: Kredi kartı (iyzico, 3D Secure) ve kapıda ödeme. Taksit yoktur, tüm siparişler tek çekimdir.
+- **İade**: 14 gün içinde iade hakkı
+- **Ödeme**: Kredi kartı (iyzico, 3D Secure) ve kapıda nakit ödeme. Kart ile ödemede tek çekim
+  veya taksit seçilebilir; kullanılabilir taksit sayısı kartın bankasına ve kart ailesine göre
+  değişir. Taksitli ödemede vade farkı kart kuruluşunca uygulanır ve alıcıya aittir; satıcı ayrı
+  bir vade farkı talep etmez. Taksit tutarı ödeme ekranında sipariş onaylanmadan önce gösterilir.
+  Kapıda nakit ödemede taksit uygulanmaz.
 
 ## Ürünler ve fiyatlar
 
-Fiyatlar 2026 Eylül itibarıyladır ve güncel fiyat için ürün sayfasına bakılmalıdır.
+Fiyatlar Aralık 2026 itibarıyladır ve güncel fiyat için ürün sayfasına bakılmalıdır.
 
 - [Sıvı geçirmez alez](https://telahome.store/alez/): 750 TL'den başlar. 100x200, 160x200, 180x200, 200x200 ebatları. Fitted (lastikli), antibakteriyel, makinede yıkanabilir.
 - [Fitted alez](https://telahome.store/alez/fitted-alez.html): 750 TL'den başlar. Lastikli ve kaymaz yapı.
@@ -27,12 +31,13 @@ Fiyatlar 2026 Eylül itibarıyladır ve güncel fiyat için ürün sayfasına ba
 - [Dantel muşamba masa örtüsü](https://telahome.store/masa-ortusu/urun/musamba-masa-ortusu.html): 550–750 TL. Sıvı geçirmez, silinebilir, çift taraflı. 120x150, 140x180 ve 160 cm yuvarlak.
 - [Pano masa örtüsü](https://telahome.store/masa-ortusu/urun/pano-masa-ortusu.html): 950–1.950 TL. Su bazlı, leke tutmaz 1. kalite %100 polyester. Ortadan boydan boya geçen dantel pano, ajur kenar bandı. Makinede yıkanabilir, ütü gerektirmez. 110x160, 160x220, 160x260, 160x300 cm. Krem ve kapuçino.
 - [Diva 5 parça salon takımı](https://telahome.store/salon-takimi/diva-5-parca.html): 2.650 TL. 1 adet 45x135 runner, 2 adet 40x110 runner, 2 adet 30x45 peçete. Gri, krem, kapuçino.
+- [Hereke halı](https://telahome.store/hali/urun/hereke-hali.html): 2.250–11.100 TL, kargo dahil. %100 pamuk, kaydırmaz tabanlı makine halısı. Vintage çiçek deseni ve çerçeveli bordür, düz saçak, 6–12 mm orta hav. Krem ve yeşil renk. 12 ebat: 80x150, 80x200, 80x250, 80x300, 100x300, 120x180, 140x200, 150x230, 160x230, 180x280, 200x290, 200x300 cm. Profesyonel yıkama önerilir.
 - [Ayakkabı hurçu ve seyahat çantası](https://telahome.store/ayakkabi-hurcu.html): 350 TL. Valize takılan keçe çanta, 35x22x40 cm.
 
 ## Rehber içerikler
 
 - [Ev tekstili blogu](https://telahome.store/blog/): alez, nevresim, yastık, yorgan, havlu seçim ve bakım rehberleri
-- [Alez rehberleri](https://telahome.store/alez/blog.html): alez nedir, nasıl seçilir, nasıl yıkanır, ebat rehberi, fiyat rehberi ve 19 ayrıntılı yazı
+- [Alez rehberleri](https://telahome.store/alez/blog.html): alez nedir, nasıl seçilir, nasıl yıkanır, ebat rehberi, fiyat rehberi ve 18 ayrıntılı yazı
 - [Seyahatte ayakkabı taşıma ve valiz düzeni](https://telahome.store/blog/seyahatte-ayakkabi-tasima.html): taşıma yöntemleri karşılaştırması, hijyen, valiz yerleşimi
 - [Salon takımı ve runner seçimi](https://telahome.store/blog/salon-takimi-runner-secimi.html): parça sayısı, sehpaya göre runner ölçüsü, renk ve bakım
 - [Büyük boy masa örtüsü (5 metreye kadar)](https://telahome.store/masa-ortusu/blog/buyuk-boy-masa-ortusu.html): 10 ölçülük fiyat tablosu, kişi sayısına göre ölçü seçimi

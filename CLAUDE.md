@@ -149,6 +149,17 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   kanalın gerçek cirosu Sheets'teki teyit edilen siparişlerden sayılmalı. Ölçülmesi
   istenirse panelden ayrı bir "lead" dönüşümü açılmalı.
 
+## Yapay zekâ aramaları (GEO)
+
+- **`llms.txt` sitenin yapay zekâya bakan yüzü.** ChatGPT, Perplexity ve benzerleri bu
+  dosyayı okuyup müşteriye cevap veriyor. İçinde adres, çalışma saatleri, kargo, iade,
+  **ödeme/taksit** bilgisi ve ürün listesi fiyatlarıyla birlikte duruyor.
+  **Ürün eklerken, fiyat değiştirirken veya ödeme koşullarına dokunurken burayı da
+  güncelle** — site doğru olup `llms.txt` eski kaldığında hata sessiz ilerliyor,
+  çünkü sayfalarda hiçbir şey yanlış görünmüyor.
+- `robots.txt` dosyanın yerini işaret ediyor; yolu değiştirirsen orayı da düzelt.
+- Fiyat listesinin başındaki "Fiyatlar <ay> itibarıyladır" notunu güncel tut.
+
 ## Sayfalar
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
@@ -177,9 +188,11 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   taksit yedi kart ailesi için açık; canlı ödeme formunda 2.450 TL'lik sepette 2/3/6
   taksit göründüğü doğrulandı. **Vade farkını müşteri ödüyor** — panelde "Hesaba
   Aktarılacak Tutar" her taksit satırında aynı (%95,46), yani taksit satıcıya maliyet
-  getirmiyor. Beyan iki yerde: `on-bilgilendirme.html` md.4 ve
-  `mesafeli-satis-sozlesmesi.html` md.5.1 — panelden taksit ayarını değiştirirsen bu iki
-  metni de güncelle, aksi halde mevzuata aykırı çelişki oluşur.
+  getirmiyor. Beyan **üç** yerde: `on-bilgilendirme.html` md.4,
+  `mesafeli-satis-sozlesmesi.html` md.5.1 ve `llms.txt` — panelden taksit ayarını
+  değiştirirsen üçünü de güncelle, aksi halde mevzuata aykırı çelişki oluşur.
+  `llms.txt` 17 Kasım düzeltmesinde unutulmuştu: 17 Aralık 2026'ya kadar "taksit yoktur"
+  diyordu, yani yapay zekâ asistanları bir ay boyunca müşteriye yanlış cevap verdi.
   `odeme-sonuc.html` md.116'daki taksit gösterimi artık savunma amaçlı değil, fiilen
   kullanılıyor — silme.
   *Neden yanlış bilindi:* kart formu 4 Nisan – 17 Kasım 2026 arası hiç açılmıyordu
