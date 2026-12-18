@@ -223,6 +223,17 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   yok" olur. Stok dönünce aynı dördü ters yönde. Örnek: `bdd3fa1` (stok dışına alma)
   ve onu geri alan commit; talimat `stok.js` başındaki yorumda da duruyor.
 
+- **`FAQPage` şeması eklediğin her soru sayfada GÖRÜNÜR olmalı.** Google yapılandırılmış
+  veri politikası görünmeyen içeriğin işaretlenmesini yasaklıyor; aksi halde şema yok sayılır,
+  kötü durumda manuel işlem gelir. 18 Aralık 2026'da 27 FAQ şemalı sayfanın 14'ünde sorular
+  yalnızca JSON-LD'de duruyordu, hiçbiri sayfada yoktu. Görünür bölüm **şemadan üretilmeli**,
+  elle iki kez yazılmamalı — yoksa zamanla birbirinden ayrışır ve Google eşdeğerlik arıyor.
+  Kontrol için: `python3 -I /tmp/faqkontrol.py` (betik repoda değil, gerekirse yeniden yaz:
+  her sayfanın `FAQPage` sorularını gövdedeki `<h3>`/`<summary>` + `<p>` çiftleriyle karşılaştır).
+  Dikkat: regex yazarken `.*?` + `re.S` etiket sınırını aşar, `(?:(?!</h3>).)*` kullan.
+  Anasayfada ve `alez/fitted-alez.html`'de `<details class="faq-item">` biçimi var,
+  stil `style.css` sonundaki `.faq-list` bloğunda; blog yazılarında düz `<h3>`/`<p>`.
+
 - **Ürün sayfasında renk seçici varsa `.size-btn` sorgusu daraltılmalı.** Hereke
   halıda renk ve ebat butonları aynı `.size-btn` sınıfını paylaşıyor (aynı görünüm
   için). Seçimi temizlerken düz `.size-btn` sorgulanırsa ebat seçmek renk seçimini de
