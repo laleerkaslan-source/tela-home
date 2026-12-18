@@ -19,6 +19,26 @@ Laleerkaslan@gmail.com) ama içerik GitHub'dan geliyor.
 `npx wrangler deploy` yalnızca `gun2.laleerkaslan.workers.dev` adresini günceller,
 telahome.store'u etkilemez. Staging olarak kullanılabilir.
 
+**CSS/JS 4 saat tarayıcı önbelleğinde, HTML yalnızca 10 dakika.** Canlı başlıklar:
+`index.html` → `max-age=600`, `style.css` ve `script.js` → `max-age=14400`. Yani
+HTML'i değiştirip CSS'e de dokunursan, son 4 saatte siteye girmiş herkes **yeni
+HTML'i eski CSS ile** görür — yeni sınıflar için hiçbir kural olmadığından sayfa
+bozuk çizilir. 18 Aralık 2026'da ana sayfa hero'su tam bu yüzden mobilde bozuk
+yayına çıktı.
+
+Bu yüzden stylesheet linkleri **sürümlü**: `href="../style.css?v=20261218"`
+(49 sayfada, `alez/style.css` dahil). **`style.css`i veya `alez/style.css`i
+HTML'in bağlı olduğu biçimde değiştirirsen sürümü de güncelle**, yoksa değişiklik
+4 saat boyunca ziyaretçilerin yarısına ulaşmaz:
+
+```bash
+# tarih damgasini yeniden bas
+grep -rl 'style\.css?v=' --include='*.html' . | xargs sed -i '' "s/style\.css?v=[0-9]*/style.css?v=$(date +%Y%m%d)/g"
+```
+
+Doğrulama `curl`'de **sorgu eklemeden** yapılmalı — `?v=` ile çekersen her zaman
+taze kopya gelir ve ziyaretçinin gördüğünü ölçmemiş olursun.
+
 İki ayrı hariç tutma dosyası var, ikisini de güncel tut:
 - `_config.yml` → GitHub Pages (canlı site) için geçerli olan
 - `.assetsignore` → yalnızca `gun2` worker'ı için
