@@ -96,13 +96,30 @@
           // transaction_id sayfa yenilenince ayni siparisin iki kez
           // sayilmasini onluyor. Bkz. CLAUDE.md > Odeme (kosulsuz <head>
           // etkinligi ekleme kurali).
+          // Satin alinan urunlerin listesi. odeme.html odeme baslatilirken
+          // 'telaSonSiparis' anahtarina yaziyor. Bulunamazsa sepetten
+          // okumayi deniyoruz - sepet bu satirda henuz silinmemis olur.
+          let urunler = [];
+          try {
+            const kayit = JSON.parse(localStorage.getItem('telaSonSiparis'));
+            if (kayit && Array.isArray(kayit.items)) urunler = kayit.items;
+          } catch (e) { /* bozuk kayit: urunsuz devam */ }
+          if (!urunler.length) {
+            try {
+              urunler = (Cart.getItems() || []).map(function (i) {
+                return { item_id: i.id, item_name: i.name, price: i.price, quantity: i.qty };
+              });
+            } catch (e) { /* sepet okunamadi */ }
+          }
+
           if (typeof gtag === 'function') {
             const tutar = data.paidPrice ? parseFloat(data.paidPrice) : 0;
             gtag('event', 'purchase', {
               transaction_id: data.paymentId || '',
               value: tutar,
               currency: 'TRY',
-              shipping: 0
+              shipping: 0,
+              items: urunler
             });
             gtag('event', 'conversion', {
               send_to: 'AW-17999309594/e1qJCI26l8kdEJrW3oZD',
@@ -120,6 +137,7 @@
           }
           // Clear cart on success
           localStorage.removeItem('telaCart');
+          localStorage.removeItem('telaSonSiparis');
           Cart.updateCount();
 
           box.innerHTML = `

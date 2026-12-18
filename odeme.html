@@ -636,6 +636,31 @@
           qty: item.qty
         }));
 
+        // GA4 purchase etkinliginin urun listesi icin sepetin ANLIK KOPYASI.
+        // odeme-sonuc.html'de purchase basildiktan hemen sonra telaCart
+        // siliniyor; orada dogrudan sepetten okumak kirilgan olurdu:
+        // musteri odeme sirasinda baska sekmede sepeti degistirebilir ve
+        // sonuc sayfasi yenilenirse sepet coktan silinmis olur, purchase
+        // urunsuz gider. Bu yuzden liste odeme BASLATILIRKEN yaziliyor.
+        try {
+          localStorage.setItem('telaSonSiparis', JSON.stringify({
+            items: items.map(function (i) {
+              return {
+                item_id: i.id,
+                item_name: i.name,
+                price: i.price,
+                quantity: i.qty,
+                item_variant: i.size || undefined
+              };
+            }),
+            value: items.reduce(function (t, i) { return t + i.price * i.qty; }, 0)
+          }));
+        } catch (e) {
+          // localStorage dolu veya kapali olabilir. Olcum ugruna odemeyi
+          // engellemiyoruz; purchase urun listesiz gider.
+          console.warn('siparis kopyasi yazilamadi', e);
+        }
+
         // iyzico'nun api.iyzipay.com ucu arada baglanti zaman asimina dusuyor:
         // Cloudflare 522 donuyor, worker JSON yerine duz metin aliyor ve HTTP 500
         // ile ham teknik mesaj gonderiyor ("Unexpected token 'e'... not valid JSON").

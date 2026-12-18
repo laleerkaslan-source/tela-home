@@ -598,6 +598,25 @@
     }
     updateWaLink();
 
+    // GA4 view_item - urun sayfasi acildiginda bir kez. Meta tarafinda
+    // karsiligi olan ViewContent zaten <head>'de basiliyor.
+    // DIKKAT: add_to_cart ve begin_checkout bu sayfada ZATEN var
+    // (addToCart / buyNow icinde); ikinci kez eklenmemeli, cift sayilir.
+    if (typeof gtag === 'function') {
+      gtag('event', 'view_item', {
+        currency: 'TRY',
+        value: PRODUCT.price,
+        items: [{
+          item_id: PRODUCT.id,
+          item_name: PRODUCT.name,
+          price: PRODUCT.price,
+          quantity: 1,
+          item_category: 'Salon Takımı',
+          item_variant: selectedVariant
+        }]
+      });
+    }
+
     function buildCartItem() {
       const qty = parseInt(document.getElementById('qtyInput').value);
       return {

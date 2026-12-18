@@ -64,6 +64,15 @@ yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara y�
   varsa olduğu gibi iletiliyor; hatalı biçimde girilirse form yine engelliyor.
 - Kapıda ödeme `on-bilgilendirme.html` md.4 ve `mesafeli-satis-sozlesmesi.html` md.5.1'de
   beyan edilmiş durumda — ödeme yöntemlerini değiştirirsen bu iki metni de güncelle.
+- **GA4 `purchase` ürün listesini `telaSonSiparis` anahtarından okuyor.** `odeme.html`
+  ödemeyi başlatırken (create-payment isteğinden hemen önce) sepetin anlık kopyasını
+  bu anahtara yazıyor; `odeme-sonuc.html` `purchase`'ı bu listeyle basıp anahtarı
+  `telaCart` ile birlikte siliyor. Doğrudan sepetten okunmuyor, çünkü purchase
+  basıldıktan hemen sonra sepet temizleniyor ve müşteri ödeme sırasında başka
+  sekmede sepeti değiştirebiliyor — o durumda purchase ürünsüz giderdi. Sepet
+  yapısını değiştirirsen **üç yeri birlikte güncelle**: kopyayı yazan yer, okuyan
+  yer ve silen yer. `localStorage` yazılamazsa ödeme engellenmiyor, yalnızca ürün
+  listesi boş gidiyor.
 - **Meta `InitiateCheckout` `<head>`'de değil, sepet dolu doğrulandıktan sonra
   basılıyor** (GA4 `begin_checkout`'un yanında), sepet tutarı ve ürünlerle birlikte.
   Eskiden sayfa yüklenirken koşulsuz basılıyordu: boş sepetle ödeme sayfasını açan
