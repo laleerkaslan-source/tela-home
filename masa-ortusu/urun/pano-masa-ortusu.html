@@ -666,14 +666,20 @@
       updateBadge();
       renderCart();
       updateAddButton();
-      showToast('Sepete eklendi!');
-      openCart();
       if (typeof gtag === 'function') {
         gtag('event', 'add_to_cart', {
           currency: 'TRY', value: v.size.price,
           items: [{ item_id: id, item_name: 'Pano ' + v.color.label + ' ' + v.size.label, price: v.size.price, quantity: 1, item_category: 'Masa Örtüsü' }]
         });
       }
+
+      // Sepete eklenince dogrudan sepet sayfasina gidiliyor (18 Aralik 2026).
+      // Eskiden bildirim + yan panel aciliyordu; tum urun sayfalari ayni
+      // davranisa getirildi. SharedCart ayni origin'de localStorage'a SENKRON
+      // yaziyor (bkz. shared-cart.js AYNI_ORIGIN), bu yuzden burada beklemeye
+      // gerek yok; location atamasi da bu fonksiyon bittikten sonra isliyor,
+      // yani yukaridaki gtag/fbq cagrilari yine basiliyor.
+      window.location.href = '/sepet.html';
     }
 
     window.updateQty = function(id, source, delta) {

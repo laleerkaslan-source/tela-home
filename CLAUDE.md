@@ -253,8 +253,12 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   `urun/` altında. Yeni ürün eklerken hem `urun/` altına sayfa aç hem kategori
   sayfasındaki karta ekle. (`masa-ortusu/index.html` eskiden tek ürün sayfasıydı,
   artık değil — üç ürüne link veren kategori sayfası.)
-- Masa örtüsü ürün sayfaları ortak `masa-ortusu/urun/urun-detay.js` +
-  `urun-detay.css` kullanıyor; üçünü birden etkileyen değişiklik oraya yazılır.
+- Masa örtüsü ürün sayfaları **yalnızca `urun-detay.css`'i paylaşıyor**.
+  `masa-ortusu/urun/urun-detay.js` **hiçbir sayfa tarafından yüklenmiyor** — ölü
+  dosya. Üç sayfanın da kendi `addToCart`'ı HTML içinde gömülü; birini
+  değiştirirken üçünü birden güncelle. (18 Aralık 2026'da `urun-detay.js`
+  düzenlenip hiçbir etkisi olmadığı görüldü — önce `grep -l urun-detay.js`
+  ile yüklendiğini doğrula.)
 - **`/kirlent/` 404 vermeye DEVAM etmeli.** Punch kırlent ürün grubu satıştan
   kaldırıldı (commit `55a7b17`). `404.html` bu yolu tanıyıp "Punch kırlent satışımız
   sona erdi" mesajı ve diğer ürünlere link gösteriyor — kalıcı olarak kaldırılmış
@@ -332,6 +336,22 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   Dikkat: regex yazarken `.*?` + `re.S` etiket sınırını aşar, `(?:(?!</h3>).)*` kullan.
   Anasayfada ve `alez/fitted-alez.html`'de `<details class="faq-item">` biçimi var,
   stil `style.css` sonundaki `.faq-list` bloğunda; blog yazılarında düz `<h3>`/`<p>`.
+
+- **Sepete ekleyince TÜM ürün sayfaları `/sepet.html`'e gidiyor** (18 Aralık
+  2026). Eskiden sayfadan sayfaya değişiyordu: halı ve ayakkabı hurcu bildirim
+  gösterip sayfada kalıyordu, masa örtüsü yan panel açıyordu, alez "Sepete Git /
+  Alışverişe Devam Et" penceresi çıkarıyordu, Diva ise zaten sepete gidiyordu.
+  Yeni ürün sayfası açarken aynı davranışı koru. **`alez/index.html`'deki
+  `hemenSatinAl` akışına dokunma**: `addToCart(true)` ile *sessiz* ekleyip
+  `/odeme.html`'e gidiyor, sepete yönlendirme yalnızca `sessiz` değilken
+  çalışıyor. Aynı şekilde `buyNow()` olan sayfalarda (halı, ayakkabı, Diva) o
+  yol `/odeme.html`'e gitmeye devam ediyor.
+- **`alez/index.html`'deki sayfaya özel `stickyCartBar` kaldırıldı.** `z-index:
+  998` ile paylaşılan sabit satın alma çubuğunun (190) üstüne biniyor ve onu
+  tamamen gizliyordu. İşlevi artık header'daki sepet ikonu + eklemeden sonra
+  otomatik sepete gidiş karşılıyor. Aynı sayfadaki "Ürün Sepete Eklendi"
+  penceresi de (artık hiç açılmadığı için) kaldırıldı. `.sticky-cart-bar` stili
+  `alez/style.css`'te duruyor ama kullanılmıyor.
 
 - **Mobil sabit satın alma çubuğu `sabit-satin.js` ile geliyor.** 8 ürün
   sayfasında (`alez/index`, `alez/fitted-alez`, 3 masa örtüsü, `diva-5-parca`,

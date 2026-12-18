@@ -653,7 +653,6 @@
       const item = buildCartItem();
       SharedCart.init(function() {
         SharedCart.addItem(item).then(function() {
-          showToast(item.name + ' sepete eklendi!');
           if (typeof gtag === 'function') {
             gtag('event', 'add_to_cart', {
               currency: 'TRY', value: item.price * item.qty,
@@ -666,6 +665,11 @@
               content_type: 'product', value: item.price * item.qty, currency: 'TRY'
             });
           }
+          // Sepete eklenince dogrudan sepet sayfasina gidiliyor (18 Aralik 2026).
+          // Once bildirim gosterilip sayfada kaliniyordu; musteri urunun
+          // eklendigini gorup ne yapacagini bilemiyordu. Diva sayfasi zaten
+          // boyle calisiyordu, tum urun sayfalari ayni davranisa getirildi.
+          window.location.href = '/sepet.html';
         }).catch(function(err) {
           showToast('Hata: ' + (err.message || err));
         });
