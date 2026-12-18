@@ -74,8 +74,8 @@
       '<div class="tc-text">Sitemizde deneyimi iyileştirmek ve reklam performansını ölçmek için çerezler kullanıyoruz. Detaylar için <a href="/cerez-politikasi.html">Çerez Politikamızı</a> inceleyebilirsiniz.</div>' +
       '<div class="tc-actions">' +
       '<button class="tc-manage" onclick="window.telaCookieOpen()">Tercihleri Yönet</button>' +
-      '<button class="tc-reject" onclick="window.telaCookieSave({analytics:false,marketing:false})">Sadece Zorunlu</button>' +
-      '<button class="tc-accept" onclick="window.telaCookieSave({analytics:true,marketing:true})">Tümünü Kabul Et</button>' +
+      '<button class="tc-reject" onclick="window.telaCookieSave({analytics:false,marketing:false},\'banner\')">Sadece Zorunlu</button>' +
+      '<button class="tc-accept" onclick="window.telaCookieSave({analytics:true,marketing:true},\'banner\')">Tümünü Kabul Et</button>' +
       '</div></div>';
   }
 
@@ -116,9 +116,20 @@
     document.body.appendChild(m);
 
     setTimeout(function(){ b.classList.add('show'); }, 200);
+
+    // IZIN ORANI OLCUMU (18 Aralik 2026). Paydayi bu etkinlik veriyor:
+    // banner KAC kisiye gosterildi. Secim yapanlar 'cerez_tercihi' basiyor;
+    // aradaki fark = banner'a hic dokunmayanlar. Clarity'yi izne baglamanin
+    // maliyetini tahmin etmek yerine olcmek icin eklendi.
+    // NOT: izin reddedilse bile GA4 Consent Mode cerezsiz sinyal gonderdigi
+    // icin bu etkinlik yine ulasir. Banner odeme sayfalarinda hic
+    // gosterilmediginden (EXCLUDE_PATHS) orada da basilmaz - dogru davranis.
+    if (typeof gtag === 'function') {
+      gtag('event', 'cerez_banner_goruntulendi', { sayfa_yolu: currentPath });
+    }
   }
 
-  window.telaCookieSave = function(pref) {
+  window.telaCookieSave = function(pref, kaynak) {
     var data = { ts: new Date().getTime(), analytics: !!pref.analytics, marketing: !!pref.marketing };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
     stored = data;
@@ -135,6 +146,15 @@
         'ad_personalization': pref.marketing ? 'granted' : 'denied'
       });
     }
+    // Secim olcumu: 'cerez_banner_goruntulendi' ile birlikte izin oranini verir.
+    if (typeof gtag === 'function') {
+      gtag('event', 'cerez_tercihi', {
+        analitik: pref.analytics ? 'evet' : 'hayir',
+        pazarlama: pref.marketing ? 'evet' : 'hayir',
+        kaynak: kaynak || 'bilinmiyor'
+      });
+    }
+
     // Onay degisikligini dinleyen bilesenler icin (or. Instagram akisi)
     try {
       document.dispatchEvent(new CustomEvent('telaConsentChange', { detail: data }));
@@ -166,7 +186,7 @@
     window.telaCookieSave({
       analytics: a && a.checked,
       marketing: mk && mk.checked
-    });
+    }, 'modal');
   };
 
   // Consent Mode VARSAYILANI burada kurulmuyor - her sayfanin <head>'indeki

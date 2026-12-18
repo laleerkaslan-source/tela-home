@@ -194,6 +194,25 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   yani banner'ın fiilen etkisi yoktu (8 Aralık 2026'da düzeltildi).
   `cookie-banner.js` artık yalnızca `consent update` basıyor. **Anahtar adını
   değiştirirsen `<head>` bloğunu ve `cookie-banner.js`'i birlikte güncelle.**
+- **Çerez izin oranı ölçülüyor (18 Aralık 2026 – geçici).** `cookie-banner.js` iki
+  etkinlik basıyor: banner gösterildiğinde `cerez_banner_goruntulendi` (payda) ve
+  seçim yapıldığında `cerez_tercihi` (`analitik`, `pazarlama`, `kaynak: banner|modal`).
+  **İkisinin farkı = banner'a hiç dokunmayanlar.** Amaç: Microsoft Clarity'yi çerez
+  iznine bağlamanın kaç oturum kaybettireceğini tahmin etmek yerine ölçmek. Karar
+  verilince bu iki etkinlik kaldırılabilir. Banner `odeme.html`, `sepet.html`,
+  `odeme-sonuc.html` ve `cart-bridge.html`'de **hiç gösterilmiyor** (`EXCLUDE_PATHS`),
+  dolayısıyla orada etkinlik de basılmaz — oran hesaplanırken bu sayfaları dışarıda
+  tut.
+
+- **Microsoft Clarity (`w4xtl7xrir`) izne BAĞLI DEĞİL.** 56 sayfanın `<head>`'inde
+  koşulsuz yükleniyor; kodda `clarity('consent')` çağrısı yok, `cookie-banner.js`
+  yalnızca `gtag`'e izin basıyor. Banner Clarity'yi "Analitik Çerezler" altında
+  sayıyor — yani ziyaretçi "Sadece Zorunlu" dese bile oturum tekrarı kaydediliyor.
+  KVKK açığı; kapatılması kararı izin oranı ölçüldükten sonra verilecek. **Clarity'nin
+  yapay zeka özetine tek başına güvenme**: site sahibinin kendi oturumlarını ayırt
+  edemiyor ve 18 Aralık'ta başarıyla satın alan bir müşteriyi "ödemeyi tamamlayamadı"
+  diye raporladı.
+
 - **Alez sayfalarındaki `send_to` taşımayan GA4 etkinlikleri artık iki GA4
   mülküne birden gidiyor** (`whatsapp_click`, `begin_checkout`, `add_to_cart`).
   Tek alan adı olduğu için bu istenen durum; ana mülkte alez hunisi de görünüyor.
