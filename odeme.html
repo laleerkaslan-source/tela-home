@@ -661,6 +661,30 @@
           console.warn('siparis kopyasi yazilamadi', e);
         }
 
+        // OLCUM BOSLUGU KAPATMA (18 Aralik 2026): begin_checkout sayfa
+        // ACILDIGINDA basiliyor, purchase ise ancak odeme basariyla donunce.
+        // Arada hicbir etkinlik yoktu, bu yuzden "19 kisi odemeye basladi,
+        // 2'si bitirdi" verisinde musterinin NEREDE dustugu okunamiyordu:
+        // alici formunu hic doldurmadan mi cikti, kart formunu gorup mu
+        // vazgecti, yoksa 3D Secure'da mi takildi - ayirt edilemiyordu.
+        // Bu etkinlik "alici formu dogrulandi ve odeme baslatildi" anidir.
+        if (typeof gtag === 'function') {
+          gtag('event', 'add_payment_info', {
+            currency: 'TRY',
+            value: total,
+            payment_type: 'kart',
+            items: items.map(function (i) {
+              return {
+                item_id: i.id,
+                item_name: i.name,
+                price: i.price,
+                quantity: i.qty,
+                item_variant: i.size || undefined
+              };
+            })
+          });
+        }
+
         // iyzico'nun api.iyzipay.com ucu arada baglanti zaman asimina dusuyor:
         // Cloudflare 522 donuyor, worker JSON yerine duz metin aliyor ve HTTP 500
         // ile ham teknik mesaj gonderiyor ("Unexpected token 'e'... not valid JSON").
@@ -792,6 +816,19 @@
           const yuklemeNotu = document.getElementById('formYukleniyor');
           if (yuklemeNotu) yuklemeNotu.remove();
           if (!cizildi) kurtarmaGoster();
+
+          // Huninin son olculebilir adimi: kart formu musterinin ekraninda
+          // gercekten belirdi mi? cizildi=false, musterinin bos ekran gordugu
+          // ve kurtarma mesajina dustugu durumdur (bkz. formCizildiMi).
+          // add_payment_info ile purchase arasindaki fark bu iki sayiyla
+          // okunur hale geliyor.
+          if (typeof gtag === 'function') {
+            gtag('event', 'kart_formu_cizildi', {
+              cizildi: cizildi ? 'evet' : 'hayir',
+              value: total,
+              currency: 'TRY'
+            });
+          }
         }
 
         if (!basarili) {
