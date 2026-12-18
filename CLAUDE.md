@@ -253,12 +253,14 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   `urun/` altında. Yeni ürün eklerken hem `urun/` altına sayfa aç hem kategori
   sayfasındaki karta ekle. (`masa-ortusu/index.html` eskiden tek ürün sayfasıydı,
   artık değil — üç ürüne link veren kategori sayfası.)
-- Masa örtüsü ürün sayfaları **yalnızca `urun-detay.css`'i paylaşıyor**.
-  `masa-ortusu/urun/urun-detay.js` **hiçbir sayfa tarafından yüklenmiyor** — ölü
-  dosya. Üç sayfanın da kendi `addToCart`'ı HTML içinde gömülü; birini
-  değiştirirken üçünü birden güncelle. (18 Aralık 2026'da `urun-detay.js`
-  düzenlenip hiçbir etkisi olmadığı görüldü — önce `grep -l urun-detay.js`
-  ile yüklendiğini doğrula.)
+- Masa örtüsü ürün sayfaları **yalnızca `urun-detay.css`'i paylaşıyor**; ortak
+  bir JS dosyaları YOK. Üç sayfanın da kendi `addToCart`'ı, sepet paneli ve
+  varyant mantığı HTML'in içinde gömülü — birini değiştirirken **üçünü birden**
+  güncelle. (Burada `urun-detay.js` diye bir dosya duruyordu ama hiçbir sayfa
+  onu yüklemiyordu; 18 Aralık 2026'da düzenlenip hiçbir etkisi olmadığı
+  görülünce silindi. Son hâli `ef9fc14` commit'inde. İleride gerçekten ortak bir
+  dosya yaparsan üç sayfaya `<script src>` satırını eklemeyi unutma — bu dosya
+  tam da o adım atlandığı için ölü kalmıştı.)
 - **`/kirlent/` 404 vermeye DEVAM etmeli.** Punch kırlent ürün grubu satıştan
   kaldırıldı (commit `55a7b17`). `404.html` bu yolu tanıyıp "Punch kırlent satışımız
   sona erdi" mesajı ve diğer ürünlere link gösteriyor — kalıcı olarak kaldırılmış
