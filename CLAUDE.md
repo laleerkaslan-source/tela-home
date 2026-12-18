@@ -173,11 +173,25 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
 - Ürün: `alez/index.html`, `alez/fitted-alez.html`, `masa-ortusu/index.html`,
-  `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`, `hali/index.html`,
+  `salon-takimi/index.html`, `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`,
+  `hali/index.html`,
   `hali/urun/hereke-hali.html`
 - **Halı iki katmanlı**: `hali/index.html` kategori sayfası, ürünler `hali/urun/`
   altında (masa örtüsü deseniyle aynı). Yeni halı eklerken hem `hali/urun/` altına
   sayfa aç hem kategori sayfasındaki karta ekle.
+- **`/kirlent/` 404 vermeye DEVAM etmeli.** Punch kırlent ürün grubu satıştan
+  kaldırıldı (commit `55a7b17`). `404.html` bu yolu tanıyıp "Punch kırlent satışımız
+  sona erdi" mesajı ve diğer ürünlere link gösteriyor — kalıcı olarak kaldırılmış
+  içerik için Google'ın önerdiği davranış bu. **200 dönen bir yönlendirme stub'ına
+  çevirme**: o zaman yumuşak 404 olur ve durum kötüleşir. Search Console'da
+  "Bulunamadı (404)" altında görünmesi hata değil, doğru sonucun raporlanmasıdır.
+
+- **Kategori sayfası olmayan ürün klasörü bırakma.** `/salon-takimi/` 404 veriyordu
+  ama Diva sayfasının `BreadcrumbList`'i o adresi ilan ediyordu — yani şema ölü bir
+  URL'e işaret ediyordu, Google da oradan bulup 404 olarak raporladı. Yeni bir ürün
+  klasörü açarken `index.html`'i de aç (`hali/index.html` deseni), görünür
+  breadcrumb'ı ona bağla ve sitemap'e ekle.
+
 - **`magaza/index.html` bir ürün/mağaza sayfası DEĞİL** — `noindex` işaretli,
   `telahome.store/#products` adresine giden 14 satırlık yönlendirme stub'ı. Mağaza
   listesi anasayfadaki `#products` bölümüdür; yeni ürün kartı oraya eklenir.
