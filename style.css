@@ -253,7 +253,17 @@ img {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 120px 0 80px;
+  /* Slogan alani kisaltildi (18 Aralik 2026): ilk ekranda urun gorunsun diye
+     ust/alt bosluk ve baslik olculeri kuculdu. Bkz. .hero-urun. */
+  padding: 104px 0 56px;
+}
+
+/* Metin + urun karti: masaustunde iki sutun, mobilde alt alta. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  align-items: center;
 }
 
 .hero-badge {
@@ -268,10 +278,11 @@ img {
 
 .hero-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  /* Ust sinir 3.8rem'den 2.9rem'e indirildi: urun kartina yer acmak icin. */
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
   font-weight: 800;
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   color: var(--dark);
 }
 
@@ -285,11 +296,11 @@ img {
 }
 
 .hero-subtitle {
-  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-size: clamp(0.92rem, 1.7vw, 1.05rem);
   color: var(--gray);
   max-width: 520px;
-  margin: 0 auto 40px;
-  line-height: 1.9;
+  margin: 0 auto 24px;
+  line-height: 1.7;
 }
 
 .hero-buttons {
@@ -297,6 +308,168 @@ img {
   gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+/* ===== Hero urun karti =====
+   Ilk ekranda one cikan urun. Tamami tek bir <a>: ic ice tiklanabilir eleman
+   birakmamak icin "Incele" bir <span>, buton degil. Fiyat ve baglanti urun
+   sayfasiyla elle senkron tutulur - fiyat degisirse BURAYI DA guncelle
+   (bkz. CLAUDE.md > Ana sayfa hero urunu). */
+.hero-urun {
+  display: block;
+  position: relative;
+  max-width: 430px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-urun:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.22);
+}
+
+.hero-urun-rozet {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: var(--green);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  border-radius: 50px;
+}
+
+.hero-urun-gorsel {
+  aspect-ratio: 4 / 3;
+  background: var(--beige);
+}
+
+.hero-urun-gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-urun-govde {
+  padding: 16px 18px 18px;
+  text-align: left;
+}
+
+.hero-urun-ad {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0 0 4px;
+}
+
+.hero-urun-not {
+  font-size: 0.82rem;
+  color: var(--gray);
+  margin: 0 0 14px;
+}
+
+.hero-urun-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-urun-fiyat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hero-urun-fiyat small {
+  font-size: 0.66rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.hero-urun-fiyat b {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+.hero-urun-btn {
+  background: var(--green);
+  color: #fff;
+  border-radius: 50px;
+  padding: 11px 22px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+.hero-urun:hover .hero-urun-btn {
+  background: var(--green-dark);
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 46px;
+  }
+  .hero-text { text-align: left; }
+  .hero-text .hero-subtitle { margin-left: 0; margin-right: 0; }
+  .hero-text .hero-buttons { justify-content: flex-start; }
+  .hero-urun { margin: 0 0 0 auto; }
+}
+
+@media (max-width: 899px) {
+  /* Mobilde 100vh zorlamasi kalkiyor: kartla birlikte hero gereksiz uzuyordu. */
+  .hero { min-height: auto; }
+  /* DIKKAT secici `.hero .hero-content`: dosyanin sonundaki
+     `@media (max-width:480px) .container { padding: 0 16px }` kurali daha
+     sonra geldigi ve ayni ozgullukte oldugu icin duz `.hero-content`i eziyor,
+     ust bosluk sifirlaniyor ve baslik sabit header'in altinda kaliyordu. */
+  .hero .hero-content { padding: 92px 16px 36px; }
+}
+
+@media (max-width: 560px) {
+  /* Urun kartinin FIYAT ve INCELE kismi ilk ekranda kalsin diye slogan alani
+     sikistiriliyor. En buyuk kazanc butonlarda: alt alta dizildiklerinde tek
+     baslarina 123px yiyorlardi, yan yana ~50px. */
+  .hero-buttons { flex-wrap: nowrap; gap: 10px; }
+  .hero-buttons .btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 12px 8px;
+    font-size: 0.8rem;
+  }
+  /* Rozet iki satira tasiyordu; harf araligi kisaltilinca tek satira siginiyor. */
+  .hero-badge {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hero-title { margin-bottom: 10px; }
+  .hero-subtitle { margin-bottom: 18px; }
+  .hero-grid { gap: 22px; }
+  /* Kart gorseli biraz basiklasiyor: yine 20-40px kazandiriyor. */
+  .hero-urun-gorsel { aspect-ratio: 16 / 10; }
 }
 
 /* ===== Buttons ===== */

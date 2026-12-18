@@ -401,6 +401,28 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   `hereke-hali-<renk>-<ebat>` biçiminde. İkisi de id'ye girmezse farklı seçimler
   `localStorage`'da birbirinin üzerine yazılır; müşteri iki ayrı renk sipariş
   ettiğini sanır, sepette tek satır görünür ve hangi rengi istediği kaybolur.
+- **Ana sayfanın ilk ekranında bir ürün kartı var** (18 Aralık 2026). Slogan
+  alanı kısaltıldı, `index.html` hero'suna `.hero-urun` kartı eklendi: görsel,
+  ad, "başlayan fiyat" ve "İncele". Şu an **Jumbo Masa Örtüsü / 850 TL**.
+  Seçim GA4 verisine dayanıyor: 90 günde 38 sepete eklemenin 26'sı (%68) bu
+  ürün. (GA4 "en çok **satan**"ı söyleyemiyor — `purchase` olayına ürün listesi
+  ancak 18 Aralık'ta eklendi, öncesinde ürün verisi yok; WhatsApp ve kapıda
+  ödeme siparişleri de GA4'e hiç düşmüyor.)
+- **Hero'daki fiyat ve ad ELLE senkron.** `index.html` ile
+  `masa-ortusu/urun/jumbo-masa-ortusu.html` arasında bağ yok. Jumbo'nun en
+  düşük fiyatı değişirse **üç yeri** güncelle: ürün sayfası, ana sayfa hero
+  kartı, `llms.txt`. Kartı başka ürüne çevirirken görseli de değiştir —
+  `masa-ortusu/images/jumbo/jumbo-hero-kart.webp` 4:3 oranında, kart için
+  özel kırpılmış 880×660 bir türev (orijinal 1200×1067, 191 KB; kart sürümü
+  50 KB). Yeni ürün için benzer bir türev üret, 191 KB'lık görseli ilk ekrana
+  koyma.
+- **`.hero-content`'e padding verirken seçici `.hero .hero-content` olmalı.**
+  `style.css` sonundaki `@media (max-width:480px) .container { padding: 0 16px }`
+  daha sonra geldiği ve aynı özgüllükte olduğu için düz `.hero-content`i eziyor;
+  üst boşluk sıfırlanıyor ve başlık sabit header'ın altında kalıyor. Hero
+  `min-height:100vh` + dikey ortalama kullandığı sürece bu görünmüyordu, mobilde
+  `min-height:auto` yapılınca ortaya çıktı.
+
 - **Yasal sayfalar mevzuata göre düzenlendi** (Mesafeli Satış, Ön Bilgilendirme, Çerez,
   Gizlilik). Bu sayfaların metnini keyfi olarak sadeleştirme.
 - **Görseller LCP için optimize edildi** (~1,2 MB tasarruf sağlandı). Yeni görsel
