@@ -37,8 +37,41 @@ böldükleri için ana alan adı altına taşındılar (2026-09-04):
 | `masaortu.telahome.store` | `/masa-ortusu/` | `~/Projeler/masaortu-telahome` |
 
 Artık **tüm değişiklik bu repoda** yapılır. Eski repolar yalnızca arşiv — oraya bir şey
-yazma. Alt alan adları Cloudflare Redirect Rules ile 301 olarak yeni yollara yönlendirilmeli
-(bkz. Dikkat edilecekler).
+yazma.
+
+#### Alt alan adı yönlendirmeleri (Cloudflare Redirect Rules)
+
+Yönlendirmeler Cloudflare panelinde, **sıraya duyarlı** biçimde duruyor. Sıra bozulursa
+genel kural istisnaları yutar ve sessizce 404 üretir — yeni kural eklerken daima genel
+`/alez/` kuralının **üstüne** koy:
+
+| # | Kural | Eşleşme | Hedef |
+|---|---|---|---|
+| 1 | `alezblog` | `alez.telahome.store/blog/alez-nasil-secilir.html` | `/blog/alez-nasil-secilir.html` |
+| 2 | `alez-iade` | `alez.telahome.store/iade-sartlari.html` | `/iade-teslimat.html` (**adı değişti**) |
+| 3 | `alez-ortak-sayfalar` | 6 ortak sayfa (filtre ifadesi + `concat()`) | kökte aynı ad |
+| 4 | `/alez/` | `alez.telahome.store/*` | `/alez/${1}` (genel kural) |
+| 5-7 | `punch`, `masaortüsü`, `tela` | — | — |
+
+İlk üçü **istisna**: eski alt alan adında alez'e ait olmayan sayfalar da vardı
+(`sepet`, `odeme`, `odeme-sonuc`, `kvkk`, `cerez-politikasi`,
+`mesafeli-satis-sozlesmesi`, `iade-sartlari`). Bunlar yeni sitede **kökte** duruyor,
+`/alez/` altında değil — genel kural bunlara `/alez` eklediği için 404 veriyorlardı
+(18 Aralık 2026'da düzeltildi). 10 kural hakkının 7'si kullanılıyor.
+
+Eski adreslerin tamamını test etmek için arşiv repodaki dosya listesini kullan:
+
+```bash
+cd ~/Projeler/alez-telahome
+for p in $(find . -name '*.html' -not -path './.git/*' | sed 's|^\./||'); do
+  code=$(curl -sS --max-time 8 -o /dev/null -L -w '%{http_code}' "https://alez.telahome.store/$p")
+  [ "$code" != "200" ] && echo "/$p -> $code"
+done
+```
+
+34 adresin **29'u 200 dönmeli**. 404 kalması doğru olan beş adres: `404.html`,
+`admin.html`, `video-ad.html`, eski GSC doğrulama dosyası ve `punch.html`
+(kırlent satıştan kalktı).
 
 ### Sepet
 
