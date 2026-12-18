@@ -243,13 +243,18 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 ## Sayfalar
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
-- Ürün: `alez/index.html`, `alez/fitted-alez.html`, `masa-ortusu/index.html`,
-  `salon-takimi/index.html`, `salon-takimi/diva-5-parca.html`, `ayakkabi-hurcu.html`,
-  `hali/index.html`,
-  `hali/urun/hereke-hali.html`
-- **Halı iki katmanlı**: `hali/index.html` kategori sayfası, ürünler `hali/urun/`
-  altında (masa örtüsü deseniyle aynı). Yeni halı eklerken hem `hali/urun/` altına
-  sayfa aç hem kategori sayfasındaki karta ekle.
+- Kategori: `masa-ortusu/index.html`, `hali/index.html`, `salon-takimi/index.html`
+- Ürün: `alez/index.html`, `alez/fitted-alez.html`, `ayakkabi-hurcu.html`,
+  `salon-takimi/diva-5-parca.html`, `hali/urun/hereke-hali.html`,
+  `masa-ortusu/urun/jumbo-masa-ortusu.html`,
+  `masa-ortusu/urun/musamba-masa-ortusu.html`,
+  `masa-ortusu/urun/pano-masa-ortusu.html`
+- **Halı ve masa örtüsü iki katmanlı**: `index.html` kategori sayfası, ürünler
+  `urun/` altında. Yeni ürün eklerken hem `urun/` altına sayfa aç hem kategori
+  sayfasındaki karta ekle. (`masa-ortusu/index.html` eskiden tek ürün sayfasıydı,
+  artık değil — üç ürüne link veren kategori sayfası.)
+- Masa örtüsü ürün sayfaları ortak `masa-ortusu/urun/urun-detay.js` +
+  `urun-detay.css` kullanıyor; üçünü birden etkileyen değişiklik oraya yazılır.
 - **`/kirlent/` 404 vermeye DEVAM etmeli.** Punch kırlent ürün grubu satıştan
   kaldırıldı (commit `55a7b17`). `404.html` bu yolu tanıyıp "Punch kırlent satışımız
   sona erdi" mesajı ve diğer ürünlere link gösteriyor — kalıcı olarak kaldırılmış
@@ -327,6 +332,42 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   Dikkat: regex yazarken `.*?` + `re.S` etiket sınırını aşar, `(?:(?!</h3>).)*` kullan.
   Anasayfada ve `alez/fitted-alez.html`'de `<details class="faq-item">` biçimi var,
   stil `style.css` sonundaki `.faq-list` bloğunda; blog yazılarında düz `<h3>`/`<p>`.
+
+- **Mobil sabit satın alma çubuğu `sabit-satin.js` ile geliyor.** 8 ürün
+  sayfasında (`alez/index`, `alez/fitted-alez`, 3 masa örtüsü, `diva-5-parca`,
+  `ayakkabi-hurcu`, `hereke-hali`) ekranın altında fiyat + ana eylem duruyor.
+  Sayfa tarafında **iki nitelik** yetiyor, başka kod gerekmiyor:
+  `data-sabit-fiyat` fiyatın yazdığı elemana, `data-sabit-buton` sayfanın kendi
+  satın alma butonuna. Üçüncü bir nitelik `data-sabit-etiket` buton metnini
+  değiştiriyor (varsayılan "Sepete Ekle"; `fitted-alez` sepet butonu olmadığı
+  için "Hemen Satın Al" kullanıyor).
+- **Çubuk kendi sepet mantığını KURMUYOR**, tıklayınca sayfanın gerçek butonuna
+  `click()` gönderiyor. Bilerek böyle: ebat/renk doğrulaması, sepet id'si, GA4 +
+  Meta etkinlikleri ve toast tek yerde kalsın diye. Aynı işlemi çubukta tekrar
+  yazmak her ürün sayfasında ikinci bir doğruluk kaynağı yaratırdı ve ikisi
+  zamanla ayrışırdı. **Stok dışına alırken buraya dokunmak gerekmiyor**: gerçek
+  buton gizlendiğinde çubuk da kendini gizliyor, yani `stok.js` yordamına beşinci
+  bir adım eklenmedi.
+- **Çubuğun stili JS'ten basılıyor, bir stylesheet'e yazılmıyor.** Ürün sayfaları
+  üç ayrı stylesheet kullanıyor (kök `style.css`, `alez/style.css`,
+  `masa-ortusu/urun/urun-detay.css`); aynı kuralları üçüne birden yazmak zamanla
+  ayrışırdı. **WhatsApp balonunun yukarı kayması da aynı yerden** geliyor
+  (`body.sabit-satin-var .whatsapp-float`), çünkü balonun `bottom` değeri de üç
+  dosyada ayrı tanımlı.
+- **Çerez banner'ı açıkken çubuk gösterilmiyor.** Banner da ekranın altında ve
+  `z-index: 9998` ile çubuğun üstüne biniyor; ilk ziyarette ikisi üst üste
+  yığılırdı. Ziyaretçi seçimini yapınca (`telaConsentChange`) çubuk beliriyor.
+  Banner'ın id'sini (`telaCookieBanner`) veya `show` sınıfını değiştirirsen
+  `sabit-satin.js` içindeki `cerezBanneriAcikMi()` de güncellenmeli.
+- **Çubuktaki etiket "Fiyat", "Toplam" değil.** Çubuk sayfanın fiyat elemanını
+  yansıtıyor, o da **birim** fiyat; adet 1'den büyükken "Toplam" yazmak yanlış
+  olurdu. Adedi çubuğa taşımak istersen her sayfanın adet alanını okumak gerekir
+  ve `fitted-alez`'de adet seçici yok.
+- **Gerçek buton ekrandayken çubuk gizleniyor** (IntersectionObserver), aynı
+  eylem iki kez görünmesin diye. Masaüstünde (>768px) çubuk hiç çizilmiyor.
+- Açılışta tıklanınca GA4'e `sabit_satin_tiklandi` gidiyor (`value`, `eylem`).
+  Yayma/kaldırma kararı bu veriyle verilecek — taksit kutusundaki
+  `taksit_goruntule` ile aynı gerekçe.
 
 - **Ürün sayfasında renk seçici varsa `.size-btn` sorgusu daraltılmalı.** Hereke
   halıda renk ve ebat butonları aynı `.size-btn` sınıfını paylaşıyor (aynı görünüm

@@ -256,7 +256,7 @@
 
         <div class="fa-price-box">
           <div class="fa-price-label">Seçili Ebat Fiyatı</div>
-          <div class="fa-price-value" id="priceValue">750 TL</div>
+          <div class="fa-price-value" id="priceValue" data-sabit-fiyat>750 TL</div>
           <div class="fa-price-taxes">KDV dahil · Ücretsiz kargo · 14 gün iade</div>
         </div>
 
@@ -279,7 +279,7 @@
         </div>
 
         <div class="fa-actions">
-          <a class="fa-btn-primary" id="payBtn" href="/odeme.html" onclick="hemenSatinAl(event)">
+          <a class="fa-btn-primary" id="payBtn" href="/odeme.html" onclick="hemenSatinAl(event)" data-sabit-buton data-sabit-etiket="Hemen Satın Al">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             Kredi Kartı ile Güvenli Öde
           </a>
@@ -498,5 +498,6 @@
     // Init
     updateWaLink();
   </script>
+  <script src="/sabit-satin.js" defer></script>
 </body>
 </html>
