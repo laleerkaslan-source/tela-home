@@ -206,3 +206,50 @@ if (storeMap) {
     kur();
   }
 })();
+
+/* ---------------------------------------------------------------------------
+   Ana sayfa hero'sundaki urun karti ile WhatsApp balonunun cakismasi
+   ---------------------------------------------------------------------------
+   Kisa ekranlarda (orn. 375x667) kartin alt kosesi tam balonun durdugu yere
+   geliyor ve balon "Incele" butonunun uzerine biniyor. z-index ile cozulmedi:
+   balon 999, sabit header 1000 -- ikisinin arasina sigacak bir deger yok, karti
+   1000 yapmak ise sayfa kaydirilirken karti header'in uzerine cikariyor.
+
+   Bunun yerine iki kutu gercekten kesisiyor mu diye bakiliyor; kesisiyorsa
+   balon saklaniyor. Esik/medya sorgusu tahmini yerine olcum kullanildi, cunku
+   cakisma ekran yuksekligine gore degisiyor: 844 piksellik telefonda hic
+   olmuyor, 667'de oluyor.
+
+   Kanal kaybi yok: hero'da zaten gorunur bir "WhatsApp ile Sor" butonu var,
+   balon da kart ekrandan cikar cikmaz geri geliyor. Kart olmayan sayfalarda
+   (yani ana sayfa disinda) bu blok hicbir sey yapmiyor.
+--------------------------------------------------------------------------- */
+(function () {
+  var kart = document.querySelector('.hero-urun');
+  var balon = document.querySelector('.whatsapp-float');
+  if (!kart || !balon) return;
+
+  var bekliyor = false;
+
+  function kontrol() {
+    bekliyor = false;
+    var k = kart.getBoundingClientRect();
+    var b = balon.getBoundingClientRect();
+    var cakisiyor = !(k.right < b.left || k.left > b.right ||
+                      k.bottom < b.top || k.top > b.bottom);
+    // Balon gizliyken de yerini korudugu icin olcum sabit kaliyor, titreme olmuyor.
+    balon.style.opacity = cakisiyor ? '0' : '';
+    balon.style.pointerEvents = cakisiyor ? 'none' : '';
+  }
+
+  balon.style.transition = 'opacity .2s ease';
+  kontrol();
+
+  ['scroll', 'resize'].forEach(function (olay) {
+    window.addEventListener(olay, function () {
+      if (bekliyor) return;
+      bekliyor = true;
+      requestAnimationFrame(kontrol);
+    }, { passive: true });
+  });
+})();

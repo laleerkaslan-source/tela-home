@@ -26,14 +26,24 @@ HTML'i eski CSS ile** görür — yeni sınıflar için hiçbir kural olmadığ�
 bozuk çizilir. 18 Aralık 2026'da ana sayfa hero'su tam bu yüzden mobilde bozuk
 yayına çıktı.
 
-Bu yüzden stylesheet linkleri **sürümlü**: `href="../style.css?v=20261218"`
-(49 sayfada, `alez/style.css` dahil). **`style.css`i veya `alez/style.css`i
-HTML'in bağlı olduğu biçimde değiştirirsen sürümü de güncelle**, yoksa değişiklik
-4 saat boyunca ziyaretçilerin yarısına ulaşmaz:
+Bu yüzden **hem CSS hem yerel JS linkleri sürümlü**: `href="../style.css?v=20261218"`,
+`src="/cookie-banner.js?v=20261218"` (49 stylesheet + 69 script linki; `alez/style.css`
+dahil, CDN'den gelen dış scriptler hariç). **Paylaşılan bir CSS/JS dosyasını
+değiştirirsen sürümü de güncelle**, yoksa değişiklik 4 saat boyunca ziyaretçilerin
+bir kısmına ulaşmaz:
 
 ```bash
-# tarih damgasini yeniden bas
-grep -rl 'style\.css?v=' --include='*.html' . | xargs sed -i '' "s/style\.css?v=[0-9]*/style.css?v=$(date +%Y%m%d)/g"
+# tarih damgasini tum linklerde yeniden bas
+python3 -I - <<'EOF'
+import io, re, pathlib, datetime
+s = datetime.date.today().strftime('%Y%m%d')
+d = re.compile(r'((?:href|src)="(?!https?:)(?!//)[^"]*\.(?:css|js))\?v=\d+"')
+for p in pathlib.Path('.').rglob('*.html'):
+    if '.git' in p.parts: continue
+    t = io.open(p, encoding='utf-8').read()
+    y, n = d.subn(lambda m: m.group(1) + '?v=' + s + '"', t)
+    if n: io.open(p, 'w', encoding='utf-8').write(y)
+EOF
 ```
 
 Doğrulama `curl`'de **sorgu eklemeden** yapılmalı — `?v=` ile çekersen her zaman
@@ -436,6 +446,16 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   özel kırpılmış 880×660 bir türev (orijinal 1200×1067, 191 KB; kart sürümü
   50 KB). Yeni ürün için benzer bir türev üret, 191 KB'lık görseli ilk ekrana
   koyma.
+- **Hero kartı ile WhatsApp balonu kısa ekranlarda çakışıyordu.** 375×667'de
+  kartın alt köşesi tam balonun yerine denk geliyor ve balon "İncele" butonunun
+  üstüne biniyordu. `script.js` sonundaki blok iki kutunun gerçekten kesişip
+  kesişmediğine bakıp balonu gizliyor, kart ekrandan çıkınca geri getiriyor.
+  **z-index ile çözülemez**: balon 999, sabit header 1000 — araya sığacak değer
+  yok, kartı 1000 yapmak sayfa kaydırılırken kartı header'ın üstüne çıkarıyor.
+  Medya sorgusu da yetmiyor, çünkü çakışma ekran *yüksekliğine* bağlı: 844
+  piksellik telefonda hiç olmuyor. Kanal kaybı yok, hero'da zaten görünür bir
+  "WhatsApp ile Sor" butonu var. Blok `.hero-urun` olmayan sayfalarda sessizce
+  çıkıyor.
 - **`.hero-content`'e padding verirken seçici `.hero .hero-content` olmalı.**
   `style.css` sonundaki `@media (max-width:480px) .container { padding: 0 16px }`
   daha sonra geldiği ve aynı özgüllükte olduğu için düz `.hero-content`i eziyor;
