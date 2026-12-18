@@ -106,6 +106,25 @@ done
   yapısını değiştirirsen **üç yeri birlikte güncelle**: kopyayı yazan yer, okuyan
   yer ve silen yer. `localStorage` yazılamazsa ödeme engellenmiyor, yalnızca ürün
   listesi boş gidiyor.
+- **Ödeme hunisinde dört ölçüm noktası var, dördü birden okunmalı.** `begin_checkout`
+  sayfa *açıldığında* basılıyor, `purchase` ise ancak ödeme başarıyla dönünce — ikisi
+  arasında uzun bir boşluk vardı ve müşterinin nerede düştüğü okunamıyordu (28 günde
+  19 `begin_checkout`, 2 `purchase` görülüyordu ama sebebi bilinmiyordu). 18 Aralık
+  2026'da iki ara etkinlik eklendi:
+
+  | Etkinlik | Ne zaman | Ne anlatır |
+  |---|---|---|
+  | `begin_checkout` | ödeme sayfası açıldı, sepet dolu | ilgi |
+  | `add_payment_info` | alıcı formu doğrulandı, `/create-payment` çağrılıyor | niyet |
+  | `kart_formu_cizildi` | iyzico formu ekranda belirdi (`cizildi: evet/hayir`) | teknik başarı |
+  | `purchase` | ödeme başarıyla döndü | satış |
+
+  `cizildi: hayir`, müşterinin **boş ekran görüp kurtarma mesajına düştüğü** durumdur
+  (bkz. `formCizildiMi`). Bu sayı sıfırdan büyükse sorun iyzico bootstrap'inde,
+  `add_payment_info` ile `purchase` arasındaki fark büyükse sorun kart adımında veya
+  3D Secure'dadır. **Yeni ödeme yöntemi eklersen aynı dört noktayı o yola da koy**,
+  yoksa huni yine okunamaz hale gelir.
+
 - **Meta `InitiateCheckout` `<head>`'de değil, sepet dolu doğrulandıktan sonra
   basılıyor** (GA4 `begin_checkout`'un yanında), sepet tutarı ve ürünlerle birlikte.
   Eskiden sayfa yüklenirken koşulsuz basılıyordu: boş sepetle ödeme sayfasını açan
