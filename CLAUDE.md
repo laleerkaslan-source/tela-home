@@ -234,7 +234,22 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   dolayısıyla orada etkinlik de basılmaz — oran hesaplanırken bu sayfaları dışarıda
   tut.
 
-- **Microsoft Clarity (`w4xtl7xrir`) izne BAĞLI DEĞİL.** 56 sayfanın `<head>`'inde
+- **Microsoft Clarity İKİ ayrı projeye bölünmüş** (19 Aralık 2026'da fark edildi;
+  CLAUDE.md daha önce tek proje olduğunu söylüyordu, yanlıştı):
+
+  | Proje | Nerede | Sayfa |
+  |---|---|---|
+  | `w4svk7xnzn` | 21 alez + 12 masa örtüsü sayfası | 33 |
+  | `w4xtl7xrir` | anasayfa, blog, halı, salon takımı, **sepet, ödeme** | 21 |
+
+  Bölünme alt alan adı döneminden kalma, tıpkı GA4 `G-K295N30TQV` gibi. **Sonucu:
+  ürün sayfasından sepete giden yolculuk iki projeye bölünüyor** — masa örtüsü ürün
+  sayfası bir projede, sepet ve ödeme diğerinde. Hiçbir projede oturumun tamamı
+  görünmüyor, huni Clarity'den okunamaz. Birleştirilecekse hedef `w4xtl7xrir`
+  olmalı (sepet ve ödeme orada); 33 sayfanın kimliği değişir. Yeni sayfa açarken
+  bulunduğu bölümün kimliğini kullan, yoksa bölünme daha da karışır.
+
+- **Clarity izne BAĞLI DEĞİL.** Her iki projenin kodu da `<head>`'de
   koşulsuz yükleniyor; kodda `clarity('consent')` çağrısı yok, `cookie-banner.js`
   yalnızca `gtag`'e izin basıyor. Banner Clarity'yi "Analitik Çerezler" altında
   sayıyor — yani ziyaretçi "Sadece Zorunlu" dese bile oturum tekrarı kaydediliyor.
@@ -274,6 +289,7 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
 
 - Kök: `index.html`, `sepet.html`, `odeme.html`, `odeme-sonuc.html`, `404.html`
 - Kategori: `masa-ortusu/index.html`, `hali/index.html`, `salon-takimi/index.html`
+- Hizmet: `masa-ortusu/ozel-olcu-masa-ortusu.html` (ürün değil — özel ölçü dikim)
 - Ürün: `alez/index.html`, `alez/fitted-alez.html`, `ayakkabi-hurcu.html`,
   `salon-takimi/diva-5-parca.html`, `hali/urun/hereke-hali.html`,
   `masa-ortusu/urun/jumbo-masa-ortusu.html`,
@@ -358,6 +374,22 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   yok" olur. Stok dönünce aynı dördü ters yönde. Örnek: `bdd3fa1` (stok dışına alma)
   ve onu geri alan commit; talimat `stok.js` başındaki yorumda da duruyor.
 
+- **Özel ölçü dikim bir HİZMET sayfası, ürün sayfası değil** (19 Aralık 2026).
+  `masa-ortusu/ozel-olcu-masa-ortusu.html`: sepete ekleme yok, tek dönüşüm WhatsApp.
+  `Service` + `BreadcrumbList` + `FAQPage` şeması var, `Product` **yok** —
+  sabit fiyat olmadığı için `offers` yazılamaz, uydurulursa yapılandırılmış veri
+  ihlali olur. Fiyat **ölçüye göre teklif**, teslim **3-7 gün**; bu iki bilgi
+  sayfada, `FAQPage` şemasında ve `llms.txt`'te geçiyor — **değişirse üçünü
+  birlikte güncelle.**
+- **Özel ölçü üründe cayma hakkı YOK** ve bu üç yasal metinde zaten beyan edilmiş:
+  `mesafeli-satis-sozlesmesi.html` md.15 ("özel kesim masa örtüsü" adıyla),
+  `on-bilgilendirme.html` md.15 ve `iade-teslimat.html` md.5. Hizmet sayfasının
+  SSS'inde de aynısı yazıyor. **Sayfada "14 gün iade" yazma** — site genelindeki
+  vaat bu üründe geçerli değil, çelişki yaratır.
+- Sayfa `urun/urun-detay.css`'i kullanıyor (kategori sayfası gibi 1170 satır
+  satır içi CSS kopyalanmadı); yalnızca `.svc-*` blokları sayfa içinde.
+  Sepet ikonu çekmece açmıyor, doğrudan `/sepet.html`'e gidiyor — bu sayfada
+  sepete eklenecek ürün olmadığı için çekmece JS'i taşınmadı.
 - **`FAQPage` şeması eklediğin her soru sayfada GÖRÜNÜR olmalı.** Google yapılandırılmış
   veri politikası görünmeyen içeriğin işaretlenmesini yasaklıyor; aksi halde şema yok sayılır,
   kötü durumda manuel işlem gelir. 18 Aralık 2026'da 27 FAQ şemalı sayfanın 14'ünde sorular
