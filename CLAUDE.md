@@ -274,6 +274,47 @@ Etiketsiz bırakılan üç sayfa: `cart-bridge.html` (iframe köprüsü),
   kanalın gerçek cirosu Sheets'teki teyit edilen siparişlerden sayılmalı. Ölçülmesi
   istenirse panelden ayrı bir "lead" dönüşümü açılmalı.
 
+## Instagram akışı
+
+Ana sayfadaki `#instagram` bölümü **otomatik dolar**: üçüncü parti widget yok,
+kapak görselleri kendi sunucumuzda (`images/instagram/*.webp`, 420×420 kare,
+WebP q78), HTML doğrudan `index.html` içine yazılır. Böylece sayfa hızlı kalır,
+çerez onayı gerekmez ve görseller Google Görseller'de çıkabilir.
+
+- Üreten: `scripts/instagram_feed.py`, çalıştıran:
+  `.github/workflows/instagram.yml` — **her gün 06:00 UTC** (TR 09:00), ayrıca
+  elle tetiklenebilir. Değişiklik varsa `github-actions[bot]` kendi commit'ler.
+- İçerik `<!-- INSTAGRAM:BASLANGIC -->` ve `<!-- INSTAGRAM:BITIS -->`
+  işaretleyicileri arasına yazılır. **Bu iki satırı silme**, yoksa betik
+  "isaretleyiciler yok" deyip çıkar ve bölüm bir daha güncellenmez.
+- Betik **yumuşak başarısız olur**: token geçersizse veya gönderi dönmezse
+  mevcut içerik olduğu gibi kalır, iş kırmızı yanmaz, yalnızca `::warning::`
+  düşer. Yani **akışın donduğunu fark etmek zor** — ayda bir bölüme bakmakta
+  fayda var.
+
+### Token (dikkat)
+
+`IG_TOKEN` GitHub Secrets'ta. Instagram Login yoluyla alınıyor (`IGAA...` ile
+başlar), **60 günde bir süresi doluyor** ve yenilenmezse akış sessizce donar.
+
+Meta **yeni** uygulamalarda bu yolu kapattı: "API setup with Instagram login is
+not available for newer apps" diyip Unified Login'e yönlendiriyor. Oradaki şablon
+altı izni **paket halinde** veriyor — `ads_management`, `ads_read`,
+`instagram_content_publish`, `instagram_manage_messages`,
+`instagram_manage_comments`, `instagram_basic` — ve izinler tek tek
+seçilemiyor. **Bu paketi kabul etme**: gönderi okumak için reklam bütçesi
+harcama ve müşteri adına yayın yapma yetkisi gerekmiyor (19 Aralık 2026'da
+bilerek reddedildi). Token, alt alan adı döneminden kalan **eski `telahome`
+uygulaması** üzerinden alınıyor; orada izinler üç tane ve reklam/yayınlama
+içermiyor. Eski uygulama bir gün kapanırsa bu karar yeniden değerlendirilmeli.
+
+Hesap `@telahome`, tür **MEDIA_CREATOR**. Üretici hesabı bilerek seçildi:
+İşletme hesabında Reels müzik kütüphanesi ticari lisanslı parçalarla sınırlanıyor.
+Karşılığında Instagram profilinde adres ve Shop butonu yok. `@telahome` hiçbir
+Facebook sayfasına bağlı DEĞİL — bu yüzden Facebook Login yolu (betikteki
+`_fb_login_ile`) bu hesapta çalışmaz; o kod yolu yalnızca sayfaya bağlı bir
+hesaba geçilirse devreye girer.
+
 ## Yapay zekâ aramaları (GEO)
 
 - **`llms.txt` sitenin yapay zekâya bakan yüzü.** ChatGPT, Perplexity ve benzerleri bu
