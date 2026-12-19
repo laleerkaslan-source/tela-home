@@ -295,7 +295,20 @@ WebP q78), HTML doğrudan `index.html` içine yazılır. Böylece sayfa hızlı 
 ### Token (dikkat)
 
 `IG_TOKEN` GitHub Secrets'ta. Instagram Login yoluyla alınıyor (`IGAA...` ile
-başlar), **60 günde bir süresi doluyor** ve yenilenmezse akış sessizce donar.
+başlar) ve **60 gün geçerli** — ama iş akışının son adımı (`Erişim anahtarını
+yenile`) her gün `refresh_access_token` çağırıp yeni anahtarı `gh secret set`
+ile `IG_TOKEN`'ın üzerine yazıyor. Yani anahtar kendini tazeliyor, elle
+yenileme gerekmiyor.
+
+**Bunun için ikinci bir secret şart: `SECRETS_PAT`** — bu depoda `Secrets: write`
+yetkisi olan bir GitHub kişisel erişim anahtarı. Tanımlı değilse adım
+`::warning::` basıp geçer: akış çalışmaya devam eder ama anahtar tazelenmez ve
+60 gün sonra sessizce donar. Yenileme adımı `continue-on-error: true` olduğu için
+iş hiçbir durumda kırmızı yanmaz.
+
+Instagram, anahtarın tazelenebilmesi için **en az 24 saatlik** olmasını şart
+koşuyor. Yeni anahtar eklendiğinin ilk günü yenileme adımı uyarı verir, bu
+normaldir.
 
 Meta **yeni** uygulamalarda bu yolu kapattı: "API setup with Instagram login is
 not available for newer apps" diyip Unified Login'e yönlendiriyor. Oradaki şablon
