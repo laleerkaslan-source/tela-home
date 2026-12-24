@@ -11,7 +11,7 @@
   <!-- End Meta Pixel Code -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hereke Halı Modelleri ve Fiyatları | Tela Home</title>
-  <meta name="description" content="Hereke halı: %100 pamuk, kaydırmaz tabanlı makine halısı. Vintage çiçek deseni, 12 ebat, krem ve yeşil. 2.250 TL'den başlayan fiyatlar, kargo dahil.">
+  <meta name="description" content="Hereke halı: %100 pamuk, kaydırmaz tabanlı makine halısı. Vintage çiçek deseni, 12 ebat, yeşil. 2.250 TL'den başlayan fiyatlar, kargo dahil.">
   <meta name="keywords" content="hereke halı, hereke halı fiyatları, pamuk halı, kaydırmaz tabanlı halı, vintage çiçek desenli halı, çiçekli halı, bordürlü halı, klasik desenli halı, makine halısı, salon halısı, yolluk halı, koridor halısı, tela home halı">
 
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -24,8 +24,8 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Tela Home">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://telahome.store/images/hali/hereke-hali-krem-1.jpg">
-  <meta property="og:image:alt" content="Hereke halı krem - vintage çiçek desenli">
+  <meta property="og:image" content="https://telahome.store/images/hali/hereke-hali-yesil-1.jpg">
+  <meta property="og:image:alt" content="Hereke halı yeşil - vintage çiçek desenli">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hereke Halı - 2.250 TL'den başlayan fiyatlar">
   <meta name="twitter:description" content="%100 pamuk, kaydırmaz tabanlı Hereke halı. 12 ebat, kargo dahil.">
@@ -45,14 +45,11 @@
       "name": "Tela Home"
     },
     "image": [
-      "https://telahome.store/images/hali/hereke-hali-krem-1.jpg",
-      "https://telahome.store/images/hali/hereke-hali-krem-2.jpg",
-      "https://telahome.store/images/hali/hereke-hali-krem-3.jpg",
       "https://telahome.store/images/hali/hereke-hali-yesil-1.jpg",
       "https://telahome.store/images/hali/hereke-hali-yesil-2.jpg",
       "https://telahome.store/images/hali/hereke-hali-yesil-3.jpg"
     ],
-    "color": "Krem, Yeşil",
+    "color": "Yeşil",
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "TRY",
@@ -175,6 +172,13 @@
     .th-faq details[open] summary::after{content:'\2212'}
     .th-faq details[open] summary{border-bottom:1px solid #f0e9de}
     .th-faq p{margin:0;padding:14px 18px 18px;color:#5a5048;font-size:0.92rem;line-height:1.75}
+
+    /* Tukenen renk: secilemez ama sayfadan silinmiyor. Renk geri geldiginde
+       disabled + .tukendi kaldirilip krem yeniden satisa aciliyor.
+       Bkz. CLAUDE.md > Dikkat edilecekler (varyant bazinda stok). */
+    .size-btn.tukendi { opacity: .5; cursor: not-allowed; position: relative; }
+    .size-btn.tukendi .size-label { text-decoration: line-through; }
+    .size-btn .tukendi-not { display: block; font-size: 0.68rem; color: #a8483a; margin-top: 2px; text-decoration: none; font-weight: 600; }
   </style>
   <script type="application/ld+json">
   {
@@ -210,7 +214,7 @@
         "name": "Krem ve yeşil arasında ne fark var?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Desen ikisinde de aynı: vintage çiçek öbekleri ve çerçeveli bordür. Fark zemin renginde. Krem sıcak bej bir zemin, yeşil ise soluk adaçayı tonunda. Sayfadaki renk kutusundan seçim yaptığınızda galeri o rengin fotoğraflarına geçer."
+          "text": "Desen ikisinde de aynı: vintage çiçek öbekleri ve çerçeveli bordür. Fark zemin renginde. Krem sıcak bej bir zemin, yeşil ise soluk adaçayı tonunda. Krem rengi şu an stokta yok, yeşil tüm ebatlarda satışta. Krem geldiğinde haber almak için WhatsApp'tan yazabilirsiniz."
         }
       },
       {
@@ -275,8 +279,8 @@
     <div class="product-grid">
       <div class="product-gallery">
         <div class="main-img-wrap">
-          <img id="mainImg" class="main-img" fetchpriority="high" src="/images/hali/hereke-hali-krem-1.jpg"
-               alt="Hereke halı krem - vintage çiçek desenli, çerçeveli bordürlü">
+          <img id="mainImg" class="main-img" fetchpriority="high" src="/images/hali/hereke-hali-yesil-1.jpg"
+               alt="Hereke halı yeşil - vintage çiçek desenli, çerçeveli bordürlü">
         </div>
         <!-- Thumb'lar selectColor() tarafından seçili renge göre yeniden çiziliyor -->
         <div class="thumb-row" id="thumbRow"></div>
@@ -298,11 +302,12 @@
 
         <h3 class="size-group-title">Renk</h3>
         <div class="size-options size-options-2">
-          <button class="size-btn active" data-color="krem" onclick="selectColor(this)">
+          <button class="size-btn tukendi" data-color="krem" disabled aria-disabled="true" title="Krem rengi şu an stokta yok">
             <span class="color-dot" style="background-image:url(/images/hali/hereke-hali-krem-renk.jpg);"></span>
             <span class="size-label">Krem</span>
+            <span class="tukendi-not">Stokta yok</span>
           </button>
-          <button class="size-btn" data-color="yesil" onclick="selectColor(this)">
+          <button class="size-btn active" data-color="yesil" onclick="selectColor(this)">
             <span class="color-dot" style="background-image:url(/images/hali/hereke-hali-yesil-renk.jpg);"></span>
             <span class="size-label">Yeşil</span>
           </button>
@@ -452,7 +457,7 @@
         <tr><td>Üretim</td><td>Makine halısı</td></tr>
         <tr><td>Saçak</td><td>Düz saçak</td></tr>
         <tr><td>Desen</td><td>Vintage çiçek deseni, çerçeveli bordür</td></tr>
-        <tr><td>Renk Seçenekleri</td><td>Krem, Yeşil</td></tr>
+        <tr><td>Renk Seçenekleri</td><td>Yeşil (krem şu an stokta yok)</td></tr>
         <tr><td>Kullanım Alanı</td><td>Salon, oturma odası, yatak odası, koridor</td></tr>
         <tr><td>Yıkama / Bakım</td><td>Profesyonel yıkama önerilir</td></tr>
         <tr><td>Ebat Seçenekleri</td><td>80x150, 80x200, 80x250, 80x300, 100x300, 120x180, 140x200, 150x230, 160x230, 180x280, 200x290, 200x300 cm</td></tr>
@@ -487,7 +492,7 @@
     </details>
     <details>
       <summary>Krem ve yeşil arasında ne fark var?</summary>
-      <p>Desen ikisinde de aynı: vintage çiçek öbekleri ve çerçeveli bordür. Fark zemin renginde. Krem sıcak bej bir zemin, yeşil ise soluk adaçayı tonunda. Sayfadaki renk kutusundan seçim yaptığınızda galeri o rengin fotoğraflarına geçer.</p>
+      <p>Desen ikisinde de aynı: vintage çiçek öbekleri ve çerçeveli bordür. Fark zemin renginde. Krem sıcak bej bir zemin, yeşil ise soluk adaçayı tonunda. Krem rengi şu an stokta yok, yeşil tüm ebatlarda satışta. Krem geldiğinde haber almak için WhatsApp'tan yazabilirsiniz.</p>
     </details>
     <details>
       <summary>Hav yüksekliği ne kadar, kalın bir halı mı?</summary>
@@ -560,7 +565,7 @@
     };
     const RENK_ADI = { krem: 'Krem', yesil: 'Yeşil' };
 
-    let selectedColor = 'krem';
+    let selectedColor = 'yesil';
     let selectedSize = '80x150';
     let selectedPrice = 2250;
 

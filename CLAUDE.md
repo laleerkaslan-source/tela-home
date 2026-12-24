@@ -457,6 +457,25 @@ hesaba geçilirse devreye girer.
   edildi). Yeni ürün eklerken iki kaynağı karşılaştır — malzeme `Product` şemasına,
   başlığa ve `llms.txt`'e giriyor, yanlışı yanıltıcı ticari beyan olur.
 
+- **Stok artık VARYANT bazında da düşebilir** (24 Aralık 2026). Hereke halının krem
+  rengi tükendi, yeşil satışta. `stok.js` eskiden yalnızca tam kimlik eşleştiriyordu;
+  Hereke'nin sepet kimlikleri `hereke-hali-<renk>-<ebat>` olduğu için tek renk için
+  12 satır yazmak gerekiyordu. Artık **sonu `*` olan girdi ön-ek olarak eşleşiyor**:
+  `'hereke-hali-krem-*'` tek satırda 12 ebadı kapsıyor, `hereke-hali-yesil-*`'e
+  dokunmuyor. Ürünün tamamı için eski düz kimlik yazımı aynen çalışıyor.
+- **Bir RENK tükendiğinde izlenecek yol** (ürünün tamamı için olan dört adımdan farklı,
+  çünkü ürün satışta kalıyor): (1) `stok.js`'e `<urun>-<renk>-*`, (2) renk butonuna
+  `disabled` + `.tukendi` sınıfı + "Stokta yok" etiketi — **buton silinmiyor**, renk
+  dönünce geri açmak tek adım, (3) varsayılan rengi satıştaki renge çevir
+  (`selectedColor`, ana görsel `src` + `alt`, `og:image`), (4) `Product` şemasındaki
+  `color` ve `image` listesinden tükenen rengi çıkar — `availability` **InStock
+  kalır**, çünkü ürün hâlâ satılıyor, (5) teknik özellikler tablosu, `meta
+  description`, kategori kartı metni ve `llms.txt`, (6) **kategori kartı görseli
+  tükenen rengi gösteriyorsa yeniden üret** — `hereke-hali-kart.jpg` krem halıyı
+  gösterirken kart "Yeşil" diyordu, yeşil görselden 400×500 türetildi. İlgili SSS
+  varsa hem şemada hem gövdede aynı cümleyle güncelle (Google eşdeğerlik arıyor).
+  Stok dönünce hepsi ters yönde.
+
 - **Özel ölçü dikim bir HİZMET sayfası, ürün sayfası değil** (19 Aralık 2026).
   `masa-ortusu/ozel-olcu-masa-ortusu.html`: sepete ekleme yok, tek dönüşüm WhatsApp.
   `Service` + `BreadcrumbList` + `FAQPage` şeması var, `Product` **yok** —

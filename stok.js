@@ -8,9 +8,8 @@
    ödeyebilir; sonra iade, komisyon kaybı ve özür gerekir. Bu liste o deliği
    kapatıyor.
 
-   Liste şu an BOŞ (8 Aralık 2026: ayakkabi-hurcu stoğa girdi). Mekanizma yerinde
-   duruyor — bir ürün tükendiğinde dört yeri BİRLİKTE güncelle, yarısı yapılırsa
-   sayfa yalan söyler:
+   Bir ürün tükendiğinde dört yeri BİRLİKTE güncelle, yarısı yapılırsa sayfa
+   yalan söyler:
      1. id'yi aşağıdaki listeye ekle
      2. Ürün sayfasındaki satın alma butonlarını "Gelince Haber Ver"e çevir
         (WhatsApp'a giden link) ve adet seçiciyi gizle
@@ -22,8 +21,26 @@
 
    Bkz. CLAUDE.md > Dikkat edilecekler.
 */
-window.STOKTA_OLMAYAN = [];
+window.STOKTA_OLMAYAN = [
+  // Hereke halinin KREM rengi tukendi (24 Aralik 2026). Yesil satista.
+  // Sonu * olan girdi on-ek olarak eslesir: krem'in 12 ebadinin hepsini
+  // tek satirla kapsiyor (hereke-hali-krem-80x150, -120x180, ...).
+  'hereke-hali-krem-*'
+];
 
 window.stoktaYokMu = function (id) {
-  return (window.STOKTA_OLMAYAN || []).indexOf(id) > -1;
+  var liste = window.STOKTA_OLMAYAN || [];
+  for (var i = 0; i < liste.length; i++) {
+    var girdi = liste[i];
+    if (girdi.charAt(girdi.length - 1) === '*') {
+      // On-ek eslesmesi: bir urunun tek bir RENGI veya ebat grubu tukendiginde
+      // her varyanti tek tek yazmak gerekmesin diye. 'hereke-hali-krem-*'
+      // girdisi 'hereke-hali-krem-80x150'i yakalar, 'hereke-hali-yesil-80x150'i
+      // yakalamaz.
+      if (id.indexOf(girdi.slice(0, -1)) === 0) return true;
+    } else if (id === girdi) {
+      return true;
+    }
+  }
+  return false;
 };
