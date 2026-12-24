@@ -444,6 +444,13 @@ hesaba geçilirse devreye girer.
   `EN_MIN/EN_MAX` (50-150 cm, tezgâh genişliği) ve `BOY_MIN/BOY_MAX` (50-500 cm);
   ikisi de üreticiden teyitli (24 Aralık 2026).
   Geçersiz ölçüde fiyat `—` oluyor ve `secimGecerliMi()` sepete eklemeyi engelliyor.
+- **Doğa Kilim'in "renkli" seçeneği yayına alınmadı** (24 Aralık 2026): ürün üç renk
+  satılıyor ama görseli yalnızca gri ve kahve için geldi. Fotoğrafsız renk eklenirse
+  galeri kırık görsel gösterir. Eklerken **beş yer**: `GALERI`'ye üç görsel, `RENK_ADI`,
+  HTML'deki buton + `.color-dot` (64×64 kare, doku yakın çekiminin ortasından türetiliyor),
+  `Product` şemasındaki `image` + `color`, ve `llms.txt`. Teknik özellikler tablosundaki
+  "Renk" satırı ile iki `meta description` da güncellenmeli.
+
 - **Halı sayfalarında malzeme bilgisi tedarikçi metniyle çelişebilir.** Doğa Kilim'in
   pazarlama metni "jüt", özellik tablosu "yün" diyordu; kullanım alanı da mutfak/salon
   diye çelişiyordu. Doğrusu **jüt** ve **genel kullanım** (24 Aralık 2026'da teyit
