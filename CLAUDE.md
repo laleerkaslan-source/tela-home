@@ -442,7 +442,7 @@ hesaba geçilirse devreye girer.
   kapsamında iade edilemiyor, hazır ölçüler edilebiliyor. Bu ayrımı silme: sayfada
   "14 Gün İade" rozeti de duruyor ve uyarı olmadan çelişki oluşur. Sınırlar
   `EN_MIN/EN_MAX` (50-150 cm, tezgâh genişliği) ve `BOY_MIN/BOY_MAX` (50-500 cm);
-  **boyun 500 cm üst sınırı varsayım**, üreticiden teyit edilmedi.
+  ikisi de üreticiden teyitli (24 Aralık 2026).
   Geçersiz ölçüde fiyat `—` oluyor ve `secimGecerliMi()` sepete eklemeyi engelliyor.
 - **Halı sayfalarında malzeme bilgisi tedarikçi metniyle çelişebilir.** Doğa Kilim'in
   pazarlama metni "jüt", özellik tablosu "yün" diyordu; kullanım alanı da mutfak/salon
