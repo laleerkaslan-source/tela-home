@@ -346,6 +346,7 @@ hesaba geçilirse devreye girer.
 - Hizmet: `masa-ortusu/ozel-olcu-masa-ortusu.html` (ürün değil — özel ölçü dikim)
 - Ürün: `alez/index.html`, `alez/fitted-alez.html`, `ayakkabi-hurcu.html`,
   `salon-takimi/diva-5-parca.html`, `hali/urun/hereke-hali.html`,
+  `hali/urun/doga-kilim.html`,
   `masa-ortusu/urun/jumbo-masa-ortusu.html`,
   `masa-ortusu/urun/musamba-masa-ortusu.html`,
   `masa-ortusu/urun/pano-masa-ortusu.html`
@@ -427,6 +428,27 @@ hesaba geçilirse devreye girer.
   (3) JSON-LD `availability` → `OutOfStock`, (4) "Stokta var" rozeti "Şu an stokta
   yok" olur. Stok dönünce aynı dördü ters yönde. Örnek: `bdd3fa1` (stok dışına alma)
   ve onu geri alan commit; talimat `stok.js` başındaki yorumda da duruyor.
+
+- **Doğa Kilim fiyatı tek bir sabitten üretiliyor** (24 Aralık 2026).
+  `hali/urun/doga-kilim.html` içindeki `M2_FIYAT = 1375` metrekare birim fiyatı; hazır
+  ölçülerin buton fiyatları da bu formülden çıkıyor (80x150 = 1,2 m² = 1.650 TL,
+  120x180 = 2,16 m² = 2.970 TL). Birim fiyat değişirse **dört yeri birlikte güncelle**:
+  `M2_FIYAT`, iki hazır ölçü butonundaki `data-price` + görünen metin, `Product`
+  şemasındaki `lowPrice`/`highPrice`, ve `llms.txt`. Hesap kuruş hatası vermesin diye
+  cm × cm tam sayı aritmetiğiyle yapılıyor: `Math.round(en * boy * 1375 / 10000)`.
+- **Doğa Kilim'de özel ölçü hem fiyatı hem iade hakkını değiştiriyor.** Müşteri en/boy
+  girdiğinde hazır ölçü seçimi kalkıyor, fiyat yeniden hesaplanıyor ve **cayma hakkı
+  uyarısı beliriyor** — özel ölçü ürünler Mesafeli Sözleşmeler Yönetmeliği md.15
+  kapsamında iade edilemiyor, hazır ölçüler edilebiliyor. Bu ayrımı silme: sayfada
+  "14 Gün İade" rozeti de duruyor ve uyarı olmadan çelişki oluşur. Sınırlar
+  `EN_MIN/EN_MAX` (50-150 cm, tezgâh genişliği) ve `BOY_MIN/BOY_MAX` (50-500 cm);
+  **boyun 500 cm üst sınırı varsayım**, üreticiden teyit edilmedi.
+  Geçersiz ölçüde fiyat `—` oluyor ve `secimGecerliMi()` sepete eklemeyi engelliyor.
+- **Halı sayfalarında malzeme bilgisi tedarikçi metniyle çelişebilir.** Doğa Kilim'in
+  pazarlama metni "jüt", özellik tablosu "yün" diyordu; kullanım alanı da mutfak/salon
+  diye çelişiyordu. Doğrusu **jüt** ve **genel kullanım** (24 Aralık 2026'da teyit
+  edildi). Yeni ürün eklerken iki kaynağı karşılaştır — malzeme `Product` şemasına,
+  başlığa ve `llms.txt`'e giriyor, yanlışı yanıltıcı ticari beyan olur.
 
 - **Özel ölçü dikim bir HİZMET sayfası, ürün sayfası değil** (19 Aralık 2026).
   `masa-ortusu/ozel-olcu-masa-ortusu.html`: sepete ekleme yok, tek dönüşüm WhatsApp.
